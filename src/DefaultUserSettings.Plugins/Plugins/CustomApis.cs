@@ -121,6 +121,16 @@ namespace DefaultUserSettings.Plugins.Plugins
     }
 
     /// <summary>
+    /// Custom API jhrb_GetSettingCatalogs. No input. Out: Catalogs (JSON, see <see cref="SettingCatalogs.ToJson"/>): the value lists
+    /// the admin UIs show for time zone, locale, languages, currency, dashboard and preferred solution. Reads only.
+    /// </summary>
+    public sealed class GetSettingCatalogsApi : PluginBase
+    {
+        protected override void Execute(LocalContext local) =>
+            local.Context.OutputParameters["Catalogs"] = new CatalogRepository(local.SystemService).Load().ToJson();
+    }
+
+    /// <summary>
     /// Custom API jhrb_ResolveEffectiveSettings (function). In: UserId (Guid, default caller).
     /// Out: Settings (JSON array: setting, label, value, mode, source, sourceId), Layers (JSON array of profile names in precedence order), InScope (bool).
     /// </summary>

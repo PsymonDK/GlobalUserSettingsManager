@@ -7,6 +7,8 @@ import { applyDefaults, loadCurrentValues, loadLog, type LogEntry } from '../dat
 import { findUserProfile, loadProfiles, type ProfileSummary } from '../data/profiles';
 import { errorText, formatDate } from '../data/dv';
 import { LOG_SOURCE_NAMES, byAttribute } from '../settings';
+import { formatValue, logChangeText } from '../values';
+import { useCatalogs } from '../data/catalogs';
 import { Card, Loading, NoticeBar, Status, ModeLabel, Empty, type Notice } from '../components/common';
 import { navigate } from '../router';
 
@@ -63,6 +65,7 @@ export function UserView({ userId, compact, appUrl }: { userId: string; compact?
   const [log, setLog] = useState<LogEntry[]>([]);
   const [notice, setNotice] = useState<Notice>();
   const [busy, setBusy] = useState(false);
+  const catalogs = useCatalogs();
 
   const load = useCallback(async () => {
     setData(undefined);
@@ -155,10 +158,10 @@ export function UserView({ userId, compact, appUrl }: { userId: string; compact?
                     {shown!.map((r) => (
                       <tr key={r.def.attribute} className={r.differs && r.effective.mode === 'Locked' ? 'changed' : undefined}>
                         <td className="primary">{r.def.label}</td>
-                        <td>{r.effectiveText}</td>
+                        <td>{formatValue(r.def, r.target, catalogs) || '(empty)'}</td>
                         <td><ModeLabel mode={r.effective.mode} /></td>
                         <td>{profileId(r.effective.source) ? <Link href={`#/profiles/${profileId(r.effective.source)}`}>{r.effective.source}</Link> : r.effective.source}</td>
-                        <td>{r.currentText}</td>
+                        <td>{r.current === undefined ? '' : formatValue(r.def, r.current, catalogs) || '(empty)'}</td>
                         <td>{!r.differs ? <Status tone="success">Matches</Status>
                           : r.effective.mode === 'Locked' ? <Status tone="warning">Differs</Status>
                           : <span className="muted">Differs (user's own choice?)</span>}</td>
@@ -179,7 +182,7 @@ export function UserView({ userId, compact, appUrl }: { userId: string; compact?
                   <tr key={l.id}>
                     <td style={{ width: 150 }} className="muted">{formatDate(l.createdOn)}</td>
                     <td style={{ width: 100 }}>{LOG_SOURCE_NAMES[l.source ?? 0] ?? ''}</td>
-                    <td>{byAttribute.get(l.setting ?? '')?.label ?? l.setting}: {l.source === 632490002 ? `${l.attempted ?? ''} reverted to ${l.applied ?? ''}` : `${l.oldValue ?? '(empty)'} → ${l.applied ?? ''}`}</td>
+                    <td>{byAttribute.get(l.setting ?? '')?.label ?? l.setting}: {logChangeText(byAttribute.get(l.setting ?? ''), l.source === 632490002, l, catalogs)}</td>
                   </tr>
                 ))}
               </tbody></table>

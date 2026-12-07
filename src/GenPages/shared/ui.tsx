@@ -7,6 +7,7 @@ import { CheckmarkRegular, WarningRegular, ErrorCircleRegular, LockClosedRegular
 import { bindApi } from './env';
 import { PAGE_CSS } from './styles';
 import { JobStatus, MODE_NAMES, Mode, type SettingDefinition } from './settings';
+import { choicesFor, choiceKey, fromChoiceKey, formatValue, formatSamples, needsCatalogs, renderPattern, toUnit, fromUnit, type Catalogs, type Choice } from './values';
 import { errorText, isGuid } from './dv';
 import { applyDefaults, type ApplyMode, type ApplyResult } from './operations';
 import type { Named } from './directory';
@@ -152,46 +153,110 @@ export function ModeSwitch({ label, mode, onChange, disabled }: { label: string;
   );
 }
 
-/** Editor for one profile value, by setting kind. */
-export function ValueEditor({ def, value, onChange, displayName }: { def: SettingDefinition; value: unknown; onChange: (v: unknown) => void; displayName?: string }) {
+/** Searchable list of choices; with def.freeform, typed text is a value too. */
+function ChoicePicker({ def, choices, value, onChange, label }: { def: SettingDefinition; choices: Choice[]; value: unknown; onChange: (v: unknown) => void; label: string }) {
+  const mount = useMount();
+  const key = choiceKey(value);
+  const selected = choices.find((c) => c.value === key);
+  const shown = selected ? selected.label : formatValue(def, value);
+  const [text, setText] = React.useState(shown);
+  const [typing, setTyping] = React.useState(false);
+  React.useEffect(() => { setText(shown); setTyping(false); }, [shown]);
+  const q = typing ? text.trim().toLowerCase() : '';
+  const list = q ? choices.filter((c) => `${c.label} ${c.value} ${c.hint ?? ''}`.toLowerCase().indexOf(q) >= 0) : choices;
+
+  const typed = (t: string) => {
+    setText(t); setTyping(true);
+    if (!def.freeform) return;
+    if (t === '') { onChange(null); return; }
+    const v = fromChoiceKey(def, t);
+    if (typeof v !== 'number' || !isNaN(v)) onChange(v);
+  };
+
+  return (
+    <Combobox aria-label={label} appearance="filled-darker" mountNode={mount} freeform={def.freeform} value={text} selectedOptions={selected ? [selected.value] : []}
+      placeholder={def.freeform ? 'Select or type a value' : 'Select a value'} style={{ minWidth: 0, width: '100%' }}
+      onInput={(e) => typed((e.target as HTMLInputElement).value)}
+      onOptionSelect={(_, d) => { if (d.optionValue !== undefined && d.optionValue !== '__none') { setTyping(false); onChange(fromChoiceKey(def, d.optionValue)); } }}
+      onBlur={() => { if (!def.freeform) { setTyping(false); setText(shown); } }}>
+      {list.length === 0
+        ? <Option disabled value="__none" text="No matches">No matches</Option>
+        : list.slice(0, 300).map((c) => (
+          <Option key={c.value} value={c.value} text={c.label}>{c.hint ? <span>{c.label} <span className="small muted">{c.hint}</span></span> : c.label}</Option>
+        ))}
+    </Combobox>
+  );
+}
+
+/** Editor for one profile value: a list when the setting has choices (options or a catalogue), else by kind. */
+export function ValueEditor({ def, value, onChange, displayName, catalogs }: {
+  def: SettingDefinition; value: unknown; onChange: (v: unknown) => void; displayName?: string; catalogs?: Catalogs;
+}) {
   const mount = useMount();
   const label = `Value for ${def.label}`;
-  switch (def.kind) {
-    case 'Boolean':
-      return <Switch aria-label={label} checked={value === true} label={value === true ? 'Yes' : 'No'} onChange={(_, d) => onChange(d.checked)} />;
-    case 'Choice': {
-      const selected = value === null || value === undefined ? undefined : String(value);
-      const text = def.options?.find((o) => String(o.value) === selected)?.label ?? '';
-      return (
-        <Dropdown aria-label={label} appearance="filled-darker" style={{ minWidth: 0, width: '100%' }} value={text} selectedOptions={selected ? [selected] : []}
-          mountNode={mount} placeholder="Select a value" onOptionSelect={(_, d) => onChange(d.optionValue === undefined ? null : Number(d.optionValue))}>
-          {(def.options ?? []).map((o) => <Option key={o.value} value={String(o.value)}>{o.label}</Option>)}
-        </Dropdown>
-      );
+  const choices = choicesFor(def, catalogs);
+  const loading = needsCatalogs(def) && !choices;
+  let control: React.ReactNode;
+  let note: React.ReactNode = def.help;
+
+  if (def.kind === 'Boolean') {
+    control = <Switch aria-label={label} checked={value === true} label={value === true ? 'Yes' : 'No'} onChange={(_, d) => onChange(d.checked)} />;
+  } else if (def.editor === 'duration') {
+    const n = toUnit(def, value);
+    control = (
+      <Input aria-label={label} appearance="filled-darker" type="number" min={0} style={{ width: '100%' }} contentAfter={<span className="small muted">{def.unit === 'h' ? 'hours' : 'minutes'}</span>}
+        value={n === null ? '' : String(n)} onChange={(_, d) => onChange(d.value === '' ? null : fromUnit(def, Number(d.value)))} />
+    );
+  } else if (choices && !def.freeform && choices.length <= 12) {
+    const key = choiceKey(value);
+    const text = choices.find((o) => o.value === key)?.label ?? formatValue(def, value);
+    control = (
+      <Dropdown aria-label={label} appearance="filled-darker" style={{ minWidth: 0, width: '100%' }} value={text} selectedOptions={key ? [key] : []}
+        mountNode={mount} placeholder="Select a value" onOptionSelect={(_, d) => onChange(d.optionValue === undefined ? null : fromChoiceKey(def, d.optionValue))}>
+        {choices.map((o) => <Option key={o.value} value={o.value}>{o.label}</Option>)}
+      </Dropdown>
+    );
+  } else if (choices) {
+    control = <ChoicePicker def={def} choices={choices} value={value} onChange={onChange} label={label} />;
+    if ((def.editor === 'pattern:date' || def.editor === 'pattern:time') && value) {
+      const sample = renderPattern(String(value), new Date(2026, 11, 31, 14, 5, 0), { date: '/', time: ':', am: 'AM', pm: 'PM' });
+      note = <>Sample: <strong>{sample}</strong>{def.help ? ` · ${def.help}` : ''}</>;
     }
-    case 'Integer':
-      return (
-        <Input aria-label={label} appearance="filled-darker" type="number" style={{ width: '100%' }} value={value === null || value === undefined ? '' : String(value)}
-          min={def.min ?? undefined} max={def.max ?? undefined}
-          onChange={(_, d) => onChange(d.value === '' ? null : Number(d.value))} />
-      );
-    case 'Lookup':
-    case 'LookupText':
-    case 'GuidText': {
-      const text = value === null || value === undefined ? '' : String(value);
-      const invalid = text !== '' && !isGuid(text);
-      return (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 2, width: '100%' }}>
-          <Input aria-label={label} aria-invalid={invalid} appearance="filled-darker" style={{ width: '100%' }} value={text} placeholder="Record id (GUID)"
-            onChange={(_, d) => onChange(d.value.trim() === '' ? null : d.value.trim())} />
-          {invalid ? <span className="small status danger">Enter a GUID</span> : displayName ? <span className="small muted">{displayName}</span> : null}
-        </div>
-      );
-    }
-    default:
-      return <Input aria-label={label} appearance="filled-darker" style={{ width: '100%' }} value={value === null || value === undefined ? '' : String(value)} maxLength={def.maxLength}
-        onChange={(_, d) => onChange(d.value)} />;
+  } else if (def.kind === 'Integer') {
+    control = (
+      <Input aria-label={label} appearance="filled-darker" type="number" style={{ width: '100%' }} value={value === null || value === undefined ? '' : String(value)}
+        min={def.min ?? undefined} max={def.max ?? undefined} onChange={(_, d) => onChange(d.value === '' ? null : Number(d.value))} />
+    );
+  } else if (def.kind === 'Lookup' || def.kind === 'LookupText' || def.kind === 'GuidText') {
+    const text = value === null || value === undefined ? '' : String(value);
+    control = <Input aria-label={label} aria-invalid={text !== '' && !isGuid(text)} appearance="filled-darker" style={{ width: '100%' }} value={text} placeholder="Record id (GUID)"
+      onChange={(_, d) => onChange(d.value.trim() === '' ? null : d.value.trim())} />;
+    if (text !== '' && !isGuid(text)) note = <span className="status danger">Enter a GUID</span>;
+    else if (displayName) note = displayName;
+  } else {
+    control = <Input aria-label={label} appearance="filled-darker" style={{ width: '100%' }} value={value === null || value === undefined ? '' : String(value)} maxLength={def.maxLength}
+      onChange={(_, d) => onChange(d.value)} />;
   }
+  if (loading) note = 'Loading the value list…';
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 2, width: '100%', minWidth: 0 }}>
+      {control}
+      {note && <span className="small muted">{note}</span>}
+    </div>
+  );
+}
+
+/** What users get from the format settings, as one sample line. `get` returns a setting's resulting value or undefined. */
+export function FormatPreview({ get }: { get: (attribute: string) => unknown }) {
+  const s = formatSamples(get);
+  return (
+    <div role="note" aria-label="Format preview" style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 16px', alignItems: 'baseline', padding: '8px 16px', background: 'var(--colorNeutralBackground2)', borderBottom: '1px solid var(--colorNeutralStroke3)' }}>
+      <span className="small muted">Users see</span>
+      <span>{s.date}</span><span>{s.time}</span><span>{s.number}</span><span>{s.negativeNumber}</span><span>{s.currency}</span><span>{s.negativeCurrency}</span>
+      <span className="small muted">Values from this profile, then Global; unset values show en-US defaults.</span>
+    </div>
+  );
 }
 
 /** Search-as-you-type picker for a team, business unit or user. */

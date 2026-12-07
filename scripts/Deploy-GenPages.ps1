@@ -35,8 +35,14 @@ foreach ($p in $manifest.pages) {
   if ($p.actions.Count) { $pacArgs += @('--actions', "$gp\dist\$($p.key).actions.json") }
   if ($existing) { $pacArgs += @('--page-id', $existing.uxagentprojectid) }
   # Windows PowerShell turns a native command's stderr into errors; pac writes progress there.
+  # pac's metadata fetch often loses the connection ("Failed to fetch entity metadata"), so retry that.
   $ErrorActionPreference = 'Continue'
-  $out = & pac @pacArgs 2>&1 | Out-String
+  for ($try = 1; $try -le 4; $try++) {
+    $out = & pac @pacArgs 2>&1 | Out-String
+    if ($out -notmatch 'Failed to fetch entity metadata') { break }
+    "  pac lost the connection fetching metadata (try $try); retrying"
+    Start-Sleep -Seconds (5 * $try)
+  }
   $ErrorActionPreference = 'Stop'
   if ($LASTEXITCODE -or $out -notmatch 'Successfully pushed page') { throw "upload of $($p.name) failed:`n$out" }
   $id = if ($existing) { $existing.uxagentprojectid } else { [regex]::Match($out, 'Page ID:\s*([0-9a-fA-F-]{36})').Groups[1].Value }

@@ -84,11 +84,11 @@ Prerequisites:
 
 ```powershell
 $env:DUS_ORG_URL = 'https://<org>.crm.dynamics.com'
-pwsh scripts/Build-Schema.ps1                    # settings.json + SettingsRegistry.g.cs from schema/managed-settings.csv
+pwsh scripts/Build-Schema.ps1                    # settings.json + SettingsRegistry.g.cs from schema/managed-settings.json
 dotnet build src/DefaultUserSettings.Plugins -c Release
 dotnet test  src/DefaultUserSettings.Plugins.Tests
 pwsh scripts/Deploy-Schema.ps1                   # solution DefaultUserSettings: tables, columns, choices
-pwsh scripts/Register-Plugins.ps1                # assembly, 18 steps, 4 Custom APIs
+pwsh scripts/Register-Plugins.ps1                # assembly, 18 steps, 5 Custom APIs
 pwsh scripts/Deploy-Security.ps1                 # roles: Default User Settings Admin / Reader
 pwsh scripts/Deploy-App.ps1                      # model-driven app "Default User Settings", form command web resource
 pwsh scripts/Seed-GlobalProfile.ps1 -PilotMembers <your systemuserid>   # Global row + pilot team
@@ -119,6 +119,7 @@ To install into another environment, import the managed solution, then run `Seed
 | `jhrb_ReconcileSettings` | none | `JobId` |
 | `jhrb_ResolveEffectiveSettings` | `UserId` (default: the caller) | `Settings` (JSON: value, mode, winning profile), `Layers`, `InScope` |
 | `jhrb_LoadCurrentSettings` | `ProfileId`, or `UserId` (that user's User profile, created if missing); `SourceUserId` (default: the profile's user, else the caller); `OverwriteManaged` (also replace values on Default / Locked) | `ProfileId`, `Loaded`, `KeptManaged` |
+| `jhrb_GetSettingCatalogs` | none | `Catalogs` (JSON: time zones, locales, enabled languages, active currencies, system dashboards, unmanaged solutions): the value lists the admin UIs show |
 
 The rollout APIs need `prvCreatejhrb_RolloutJob` and `jhrb_LoadCurrentSettings` needs `prvWritejhrb_SettingsProfile`; both come with the Admin role.
 
@@ -142,10 +143,10 @@ Pages find each other by name at runtime, so page ids are not stored anywhere. D
 | Screen | What it does |
 |---|---|
 | Profiles | Layers in precedence order, pilot-mode banner with "Go live", headline numbers, recent rollouts, most reverted settings. New group profile, Roll out now (with dry run), Reconcile |
-| Profile editor | Settings by group with an Inherit / Default / Locked switch per setting and what users get without this profile. Applies to (teams, business units), Details (name, priority, active, pilot team), History. Save, Load current values, Preview rollout, Deactivate, Delete |
+| Profile editor | Settings by group with an Inherit / Default / Locked switch per setting and what users get without this profile. Coded values are picked by name (time zone, language, currency, dashboard, calendar view, number formats, ...), sync intervals in minutes or hours, and the Formats group shows a sample line of what users will see. Applies to (teams, business units), Details (name, priority, active, pilot team), History. Save, Load current values, Preview rollout, Deactivate, Delete |
 | Users | Find a user: layers that apply, effective value, mode and source per setting, the user's current value and whether it differs. Edit override (created with the user's current values), Apply now |
 | Rollouts | Jobs with progress, polling every 10 s while one runs; job details; Cancel job |
-| Activity log | Rollout writes, reverts and captured admin edits, filtered by source |
+| Activity log | Rollout writes, reverts and captured admin edits, filtered by source. Values are shown by name, not code |
 
 The managed settings list comes from `schema/settings.json`; the app never lists settings itself.
 
@@ -165,7 +166,7 @@ The first push creates the app, and its schema name takes the prefix of the solu
 
 ## Adding a setting
 
-1. Add one line to `schema/managed-settings.csv`.
+1. Add an entry to `schema/managed-settings.json`: `attribute`, `label` and `group`. Optional, for the UIs only: `options` (a dropdown, e.g. `[{ "value": 0, "label": "Day" }]`; with `"freeform": true` other values may be typed), `editor` (`timezone`, `locale`, `language`, `currency`, `dashboard`, `solution`, `time`, `duration` with `unit` `min` or `h`, `pattern:date`, `pattern:time`) and `help` (one sentence). `Build-Schema.ps1` stops on an unknown field or editor, an editor that does not fit the column type, a duplicate, options on a choice column, or an option value outside the column's range. The plugins do not check option values.
 2. Run `Build-Schema.ps1`, `Deploy-Schema.ps1`, then `Deploy-App.ps1`.
 3. Rebuild the plugins and run `Register-Plugins.ps1`, which also updates the step's filtering attributes.
 
@@ -187,7 +188,7 @@ The first push creates the app, and its schema name takes the prefix of the solu
 
 ## Contributing
 
-- Open a pull request against `main`. CI ([build.yml](.github/workflows/build.yml)) checks that the generated registry matches `schema/managed-settings.csv`, builds the plugin and runs the unit tests.
+- Open a pull request against `main`. CI ([build.yml](.github/workflows/build.yml)) checks that the generated registry matches `schema/managed-settings.json`, builds the plugin and runs the unit tests.
 - Every pull request needs a review from a code owner ([CODEOWNERS](.github/CODEOWNERS)).
 - The strong-name key (`DefaultUserSettings.Plugins.snk`) is committed on purpose. Strong naming gives the plugin assembly a stable identity, which Dataverse needs to treat a new build as an update. It is not a security boundary. Do not replace it.
 - Branch protection for `main` is defined in [.github/rulesets/main.json](.github/rulesets/main.json): no force pushes or deletion, pull request with one code-owner approval, CI `build` must pass, and repository admins may merge their own pull requests. Apply it with:

@@ -4,6 +4,8 @@ import { Play20Regular, ArrowSync20Regular, ArrowClockwise20Regular, Stop20Regul
 import { loadJobs, cancelJob, isActive, reconcile, loadLog, type Job, type LogEntry } from '../data/operations';
 import { errorText, formatDate } from '../data/dv';
 import { APPLY_MODE_NAMES, JOB_REASON_NAMES, JobStatus, LOG_SOURCE_NAMES, byAttribute } from '../settings';
+import { formatInvariant } from '../values';
+import { useCatalogs } from '../data/catalogs';
 import { Card, Loading, NoticeBar, JobStatusLabel, Empty, type Notice } from '../components/common';
 import { RolloutDialog } from '../components/RolloutDialog';
 
@@ -120,6 +122,7 @@ const SOURCES = [{ value: 0, label: 'All sources' }, ...Object.entries(LOG_SOURC
 export function LogPage() {
   const [rows, setRows] = useState<LogEntry[]>();
   const [source, setSource] = useState(0);
+  const catalogs = useCatalogs();
   const [notice, setNotice] = useState<Notice>();
 
   const load = useCallback(async () => {
@@ -157,9 +160,9 @@ export function LogPage() {
                     <td className="primary">{r.userId ? <Link href={`#/users/${r.userId}`}>{r.userName ?? 'User'}</Link> : ''}</td>
                     <td>{LOG_SOURCE_NAMES[r.source ?? 0] ?? ''}</td>
                     <td>{byAttribute.get(r.setting ?? '')?.label ?? r.setting}</td>
-                    <td>{r.oldValue}</td>
-                    <td>{r.attempted}</td>
-                    <td>{r.applied}</td>
+                    <td>{formatInvariant(byAttribute.get(r.setting ?? ''), r.oldValue, catalogs)}</td>
+                    <td>{formatInvariant(byAttribute.get(r.setting ?? ''), r.attempted, catalogs)}</td>
+                    <td>{formatInvariant(byAttribute.get(r.setting ?? ''), r.applied, catalogs)}</td>
                     <td>{r.profileId ? <Link href={`#/profiles/${r.profileId}`}>{r.profileName ?? 'Profile'}</Link> : ''}</td>
                   </tr>
                 ))}

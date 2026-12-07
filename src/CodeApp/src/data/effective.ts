@@ -1,4 +1,5 @@
-import { byAttribute, formatValue, type SettingDefinition } from '../settings';
+import { byAttribute, type SettingDefinition } from '../settings';
+import { parseInvariant } from '../values';
 import { getUserSettings } from './directory';
 import { resolveEffective, type EffectiveSetting } from './operations';
 
@@ -6,17 +7,11 @@ import { resolveEffective, type EffectiveSetting } from './operations';
 export interface EffectiveRow {
   def: SettingDefinition;
   effective: EffectiveSetting;
-  effectiveText: string;
-  currentText: string;
+  /** Value the user should have (parsed from the API's invariant text). */
+  target: unknown;
+  /** Value in the user's usersettings row; undefined when the row does not exist. */
+  current: unknown;
   differs: boolean;
-}
-
-/** ResolveEffectiveSettings returns values as invariant strings ("True", "105", a GUID, "(empty)"). */
-function parseEffective(def: SettingDefinition, s: string): unknown {
-  if (s === '(empty)') return null;
-  if (def.kind === 'Boolean') return s.toLowerCase() === 'true';
-  if (def.kind === 'Integer' || def.kind === 'Choice') return Number(s);
-  return s;
 }
 
 function readCurrent(def: SettingDefinition, row: Record<string, unknown> | undefined): unknown {
@@ -37,13 +32,13 @@ export async function loadUserEffective(userId: string): Promise<UserEffective> 
   for (const e of eff.settings) {
     const def = byAttribute.get(e.setting);
     if (!def || e.mode === 'Inherit') continue;
-    const target = parseEffective(def, e.value);
+    const target = parseInvariant(def, e.value);
     const now = readCurrent(def, current);
     rows.push({
       def,
       effective: e,
-      effectiveText: formatValue(def, target) || '(empty)',
-      currentText: current ? formatValue(def, now) || '(empty)' : '',
+      target,
+      current: current ? now : undefined,
       differs: !!current && norm(target) !== norm(now),
     });
   }
