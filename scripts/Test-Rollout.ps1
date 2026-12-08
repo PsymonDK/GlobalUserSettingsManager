@@ -43,6 +43,9 @@ function WaitJob($since, $reason, [int]$timeout = $JobTimeoutSec) {
 function Summ($jobs) { ($jobs | % { "[$($_.jhrb_name): status=$($_.jhrb_status) processed=$($_.jhrb_processed) updated=$($_.jhrb_updated) failed=$($_.jhrb_failed) chunks=$($_.jhrb_chunks)]" }) -join ' ' }
 function SetGlobal($mode, $value) { Dv -Method Patch -Path "jhrb_settingsprofiles($gid)" -Body @{ jhrb_paginglimit = $value; jhrb_paginglimit_mode = $mode } | Out-Null }
 function MyOverride { @((Dv -Path "jhrb_settingsprofiles?`$select=jhrb_settingsprofileid&`$filter=jhrb_type eq 632490002 and _jhrb_user_value eq $me").value) }
+# Override rows the caller already had stay untouched: R2 and the cleanup only look at new ones.
+$keepOverrides = @(MyOverride | % { $_.jhrb_settingsprofileid })
+function NewOverrides { @(MyOverride | ? { $keepOverrides -notcontains $_.jhrb_settingsprofileid }) }
 
 try {
   # Baseline: Global manages nothing; give user a non-default value.
@@ -56,7 +59,7 @@ try {
   Check 'R1' 'Global Default change rolls out to existing users' ($v -eq 50) "paginglimit=$v $(Summ $jobs)"
   $log = @((Dv -Path "jhrb_settingslogs?`$select=jhrb_setting,jhrb_oldvalue,jhrb_appliedvalue,jhrb_source&`$filter=_jhrb_user_value eq $me and jhrb_source eq 632490000&`$orderby=createdon desc&`$top=1").value)[0]
   Check 'R1b' 'Rollout logged with old and applied value' ($log.jhrb_oldvalue -eq '75' -and $log.jhrb_appliedvalue -eq '50') "log $($log.jhrb_setting) $($log.jhrb_oldvalue)->$($log.jhrb_appliedvalue)"
-  Check 'R2' 'Rollout writes are not captured as admin edits (tag works)' ((MyOverride).Count -eq 0) "override rows=$((MyOverride).Count)"
+  Check 'R2' 'Rollout writes are not captured as admin edits' ((NewOverrides).Count -eq 0) "new override rows=$((NewOverrides).Count)"
 
   # R3 Default stays user-editable after rollout
   SetPaging 100; $v = Paging
@@ -101,6 +104,12 @@ try {
   $t = ServerNow; Dv -Method Post -Path 'jhrb_ReconcileSettings' -Body @{} | Out-Null
   $jobs = @(WaitJob $t 632490004); $v = Paging
   Check 'R9' 'AddMembersTeam (no event) is picked up by reconcile' ($v1 -eq 50 -and $v -eq 25) "before reconcile=$v1 after=$v $(Summ $jobs)"
+  # R13 One save that changes the priority and a Default value: the value still rolls out (decision 44; Auto alone left 25)
+  $t = ServerNow
+  Dv -Method Patch -Path "jhrb_settingsprofiles($($grp.jhrb_settingsprofileid))" -Body @{ jhrb_priority = 501; jhrb_paginglimit = 75 } | Out-Null
+  $jobs = @(WaitJob $t 632490001); $v = Paging
+  Check 'R13' 'Priority and Default value changed in one save: value rolls out' ($v -eq 75 -and $jobs.Count -ge 2) "paginglimit=$v $(Summ $jobs)"
+
   Dv -Method Post -Path "teams($($team.teamid))/Microsoft.Dynamics.CRM.RemoveMembersTeam" -Body @{ Members = @(@{ '@odata.type' = 'Microsoft.Dynamics.CRM.systemuser'; systemuserid = $me }) } | Out-Null
 
   # R10 Resolve API
@@ -125,8 +134,13 @@ try {
   Check 'R12' 'Bulk delete of heartbeat starts reconcile and re-creates heartbeat' ($jobs.Count -ge 1 -and $hb.Count -ge 1) "$(Summ $jobs) new heartbeat rows=$($hb.Count)"
 }
 finally {
-  foreach ($c in $cleanup) { Dv -Method Delete -Path $c | Out-Null }
-  MyOverride | % { Dv -Method Delete -Path "jhrb_settingsprofiles($($_.jhrb_settingsprofileid))" | Out-Null }
+  # A profile delete can collide with the rollout job it just queued (decision 40), so retry.
+  function Remove-WithRetry($path) {
+    for ($i = 1; $i -le 5; $i++) { $r = Dv -Method Delete -Path $path; if (-not $r.DvError -or $r.DvError -match 'Does Not Exist|0x80040217') { return }; Start-Sleep 3 }
+    "cleanup FAILED for $path : $($r.DvError)"
+  }
+  foreach ($c in $cleanup) { Remove-WithRetry $c }
+  NewOverrides | % { Remove-WithRetry "jhrb_settingsprofiles($($_.jhrb_settingsprofileid))" }
   SetGlobal $INHERIT $null
   Start-Sleep 5
   SetPaging $orig
@@ -135,6 +149,7 @@ finally {
 
 $md = @("# Phase 2-4 Integration Test Results", "", "Run: $((Get-Date).ToString('yyyy-MM-dd HH:mm')). Test user: the caller (only pilot team member). Dry run R11 reads all licensed users.", "",
   "| Id | Test | Result | Detail |", "|---|---|---|---|")
-$md += $results | % { "| $($_.Id) | $($_.Test) | $($_.Result) | $($_.Detail -replace '\|','/') |" }
+# The results are committed to a public repo: no user names or record ids.
+$md += $results | % { "| $($_.Id) | $($_.Test) | $($_.Result) | $(($_.Detail -replace '\|','/') -replace 'User: [^"\]]+','User: <test user>' -replace '[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}','<id>') |" }
 $md | Set-Content $OutFile -Encoding utf8
 "{0} passed, {1} failed" -f @($results | ? Result -eq 'PASS').Count, @($results | ? Result -eq 'FAIL').Count

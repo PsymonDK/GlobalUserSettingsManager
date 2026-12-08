@@ -15,7 +15,8 @@ namespace DefaultUserSettings.Plugins.Plugins
     /// - User edits own settings: locked values are silently reverted (logged as Revert).
     /// - Someone else edits a user's settings directly (admin via API/XrmToolBox, Depth 1): not reverted; the change is
     ///   captured into the user's override profile so later rollouts keep it (logged as Manual).
-    /// - Rollout writes (tagged) and nested plugin writes: ignored.
+    /// - Rollout writes (children of a jhrb_rolloutjob or jhrb_ApplyDefaults operation, see RolloutOrigin) and nested plugin
+    ///   writes by others: ignored. A user's own edit is always enforced, whatever tag or depth it carries.
     /// </summary>
     public sealed class LockEnforcementPlugin : PluginBase
     {

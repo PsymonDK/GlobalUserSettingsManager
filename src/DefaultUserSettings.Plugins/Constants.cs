@@ -3,9 +3,8 @@
     /// <summary>Logical names and option values. Option values use the publisher option prefix 63249.</summary>
     public static class Names
     {
-        public const string SharedVariableRollout = "jhrb_rollout";
-        /// <summary>Request "tag" parameter; surfaces as SharedVariables["tag"] in the child pipeline.</summary>
-        public const string RolloutTag = "jhrb_rollout";
+        /// <summary>Custom API that runs a user-scope rollout inline; its child writes count as rollout writes.</summary>
+        public const string ApplyDefaultsMessage = "jhrb_ApplyDefaults";
 
         public static class Job
         {

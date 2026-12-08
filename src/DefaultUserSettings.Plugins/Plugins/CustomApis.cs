@@ -32,7 +32,6 @@ namespace DefaultUserSettings.Plugins.Plugins
             var batch = p.Contains("BatchSize") && p["BatchSize"] is int bs && bs > 0 ? bs : 200;
             var chunk = p.Contains("ChunkSeconds") && p["ChunkSeconds"] is int cs && cs > 0 ? cs : (int?)null;
 
-            local.Context.SharedVariables[Names.SharedVariableRollout] = true;
             if (scope == JobScope.User)
             {
                 var r = new RolloutProcessor(local.SystemService, local.Trace).Run(new JobSpec

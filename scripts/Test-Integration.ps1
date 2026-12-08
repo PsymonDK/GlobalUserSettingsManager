@@ -28,6 +28,9 @@ function Paging { (Dv -Path "usersettingscollection($me)?`$select=paginglimit").
 function SetGlobal($mode, $value) { Dv -Method Patch -Path "jhrb_settingsprofiles($gid)" -Body @{ jhrb_paginglimit = $value; jhrb_paginglimit_mode = $mode } | Out-Null }
 function LastLog { @((Dv -Path "jhrb_settingslogs?`$select=jhrb_setting,jhrb_attemptedvalue,jhrb_appliedvalue,jhrb_source,_jhrb_profile_value,createdon&`$filter=_jhrb_user_value eq $me&`$orderby=createdon desc&`$top=1").value)[0] }
 $INHERIT = 632490000; $DEFAULT = 632490001; $LOCKED = 632490002
+# Test groups take priorities above every existing group, which must stay unique (validation).
+$top = (@((Dv -Path "jhrb_settingsprofiles?`$select=jhrb_priority&`$filter=jhrb_type eq 632490001").value | % { [int]$_.jhrb_priority }) + 0 | Measure-Object -Maximum).Maximum
+$p1 = $top + 10; $p2 = $top + 20
 
 try {
   # T1 unlocked default: user change persists
@@ -44,15 +47,19 @@ try {
   $before = LastLog; SetPaging 50 | Out-Null; $after = LastLog
   Check 'T3' 'Locked, same value: no log row' ($after.createdon -eq $before.createdon) ''
 
+  # T3b a tagged own edit is still reverted (decision 43: the tag used to mark rollout writes, and callers can set it)
+  Dv -Method Patch -Path "usersettingscollection($me)?tag=jhrb_rollout" -Body @{ paginglimit = 100 } | Out-Null
+  $v = Paging; Check 'T3b' 'Locked: own edit tagged jhrb_rollout is still reverted' ($v -eq 50) "paginglimit=$v"
+
   # T4 group (team scope) overrides global lock
-  $g1 = Dv -Method Post -Path 'jhrb_settingsprofiles' -Body @{ jhrb_name = 'IT Team scope'; jhrb_type = 632490001; jhrb_priority = 10; jhrb_paginglimit = 25; jhrb_paginglimit_mode = $LOCKED }
+  $g1 = Dv -Method Post -Path 'jhrb_settingsprofiles' -Body @{ jhrb_name = 'IT Team scope'; jhrb_type = 632490001; jhrb_priority = $p1; jhrb_paginglimit = 25; jhrb_paginglimit_mode = $LOCKED }
   [void]$created.Add("jhrb_settingsprofiles($($g1.jhrb_settingsprofileid))")
   $s1 = Dv -Method Post -Path 'jhrb_profilescopes' -Body @{ jhrb_name = 'Pilot team'; jhrb_scopetype = 632490000; 'jhrb_Profile@odata.bind' = "/jhrb_settingsprofiles($($g1.jhrb_settingsprofileid))"; 'jhrb_Team@odata.bind' = "/teams($pilot)" }
   SetPaging 100 | Out-Null; $v = Paging; $log = LastLog
   Check 'T4' 'Group (team scope) lock wins over Global' ($v -eq 25 -and $log._jhrb_profile_value -eq $g1.jhrb_settingsprofileid) "paginglimit=$v, log profile=$($log._jhrb_profile_value)"
 
   # T5 higher-priority BU group wins; inherit falls through
-  $g2 = Dv -Method Post -Path 'jhrb_settingsprofiles' -Body @{ jhrb_name = 'My BU scope'; jhrb_type = 632490001; jhrb_priority = 20; jhrb_paginglimit = 250; jhrb_paginglimit_mode = $DEFAULT }
+  $g2 = Dv -Method Post -Path 'jhrb_settingsprofiles' -Body @{ jhrb_name = 'My BU scope'; jhrb_type = 632490001; jhrb_priority = $p2; jhrb_paginglimit = 250; jhrb_paginglimit_mode = $DEFAULT }
   [void]$created.Insert(0, "jhrb_settingsprofiles($($g2.jhrb_settingsprofileid))")
   Dv -Method Post -Path 'jhrb_profilescopes' -Body @{ jhrb_name = 'My BU'; jhrb_scopetype = 632490001; 'jhrb_Profile@odata.bind' = "/jhrb_settingsprofiles($($g2.jhrb_settingsprofileid))"; 'jhrb_BusinessUnit@odata.bind' = "/businessunits($myBu)" } | Out-Null
   SetPaging 100 | Out-Null; $v = Paging
@@ -70,9 +77,9 @@ try {
   $r = Dv -Method Post -Path 'jhrb_settingsprofiles' -Body @{ jhrb_name = 'Second global'; jhrb_type = 632490000 }
   if (-not $r.DvError) { [void]$created.Add("jhrb_settingsprofiles($($r.jhrb_settingsprofileid))") }
   Check 'T7' 'Validation: second Global rejected' ($r.DvError -match 'Only one Global') "$($r.DvError)"
-  $r = Dv -Method Post -Path 'jhrb_settingsprofiles' -Body @{ jhrb_name = 'Dup priority'; jhrb_type = 632490001; jhrb_priority = 20 }
+  $r = Dv -Method Post -Path 'jhrb_settingsprofiles' -Body @{ jhrb_name = 'Dup priority'; jhrb_type = 632490001; jhrb_priority = $p2 }
   if (-not $r.DvError) { [void]$created.Add("jhrb_settingsprofiles($($r.jhrb_settingsprofileid))") }
-  Check 'T7b' 'Validation: duplicate group priority rejected' ($r.DvError -match 'priority 20') "$($r.DvError)"
+  Check 'T7b' 'Validation: duplicate group priority rejected' ($r.DvError -match "priority $p2") "$($r.DvError)"
   $r = Dv -Method Patch -Path "jhrb_settingsprofiles($gid)" -Body @{ jhrb_timezonecode_mode = $LOCKED }
   Check 'T7c' 'Validation: Locked without value rejected' ($r.DvError -match 'has no value') "$($r.DvError)"
   $r = Dv -Method Post -Path 'jhrb_profilescopes' -Body @{ jhrb_name = 'Bad'; jhrb_scopetype = 632490000; 'jhrb_Profile@odata.bind' = "/jhrb_settingsprofiles($gid)"; 'jhrb_Team@odata.bind' = "/teams($pilot)" }
@@ -85,7 +92,11 @@ try {
   Dv -Method Patch -Path "jhrb_settingsprofiles($gid)" -Body @{ jhrb_isactive = $true } | Out-Null
 }
 finally {
-  foreach ($c in $created) { Dv -Method Delete -Path $c | Out-Null }
+  # A profile delete can collide with the rollout job it just queued (decision 40), so retry.
+  foreach ($c in $created) {
+    for ($i = 1; $i -le 5; $i++) { $r = Dv -Method Delete -Path $c; if (-not $r.DvError -or $r.DvError -match 'Does Not Exist|0x80040217') { break }; Start-Sleep 3 }
+    if ($r.DvError -and $r.DvError -notmatch 'Does Not Exist|0x80040217') { "cleanup FAILED for $c : $($r.DvError)" }
+  }
   SetGlobal $INHERIT $null
   SetPaging $orig | Out-Null
   "cleanup done: paginglimit=$(Paging)"
@@ -93,6 +104,7 @@ finally {
 
 $md = @("# Phase 1 Integration Test Results", "", "Environment: dev. Run: $((Get-Date).ToString('yyyy-MM-dd HH:mm')). Test user: the caller (own user, pilot team member).", "",
   "| Id | Test | Result | Detail |", "|---|---|---|---|")
-$md += $results | % { "| $($_.Id) | $($_.Test) | $($_.Result) | $($_.Detail -replace '\|','/') |" }
+# The results are committed to a public repo: no user names or record ids.
+$md += $results | % { "| $($_.Id) | $($_.Test) | $($_.Result) | $(($_.Detail -replace '\|','/') -replace 'User: [^"\]]+','User: <test user>' -replace '[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}','<id>') |" }
 $md | Set-Content $OutFile -Encoding utf8
 "{0} passed, {1} failed" -f @($results | ? Result -eq 'PASS').Count, @($results | ? Result -eq 'FAIL').Count
