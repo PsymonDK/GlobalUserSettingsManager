@@ -7,20 +7,20 @@
     <FormActivationState>1</FormActivationState>
     <form>
       <tabs>
-        <tab name="tab_general" id="{7B8E7663-F47F-404E-806D-C184A8B254D3}" expanded="true" showlabel="true">
+        <tab name="tab_general" id="{49D4875A-6AE2-473C-9643-1EBE0F7E7F2B}" expanded="true" showlabel="true">
           <labels>
             <label description="General" languagecode="1033" />
           </labels>
           <columns>
             <column width="100%">
               <sections>
-                <section name="sec_profile" showlabel="true" showbar="false" id="{100498CE-71FC-4688-941E-ECC1288A3D01}" columns="1">
+                <section name="sec_profile" showlabel="true" showbar="false" id="{698A817D-6692-4549-B361-69D753EB1575}" columns="1">
                   <labels>
                     <label description="Profile" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{0500DD90-1A0B-4A12-8784-83E2B548C98A}">
+                      <cell id="{3DD003DA-BB2C-4703-BA2A-B98374F9122F}">
                         <labels>
                           <label description="Name" languagecode="1033" />
                         </labels>
@@ -28,7 +28,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{754A7DBE-ABF7-4E0B-B8E3-20A702DC35F0}">
+                      <cell id="{2CF271A5-4148-4903-A7EF-31C8EA68D05C}">
                         <labels>
                           <label description="Type" languagecode="1033" />
                         </labels>
@@ -36,7 +36,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{588DD333-DC9D-4826-A43F-AF10CE96291C}">
+                      <cell id="{F183D7CC-6FD2-4708-BE63-0BB82F4FC156}">
                         <labels>
                           <label description="Active" languagecode="1033" />
                         </labels>
@@ -44,7 +44,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{6D2A6272-A014-486E-9B70-8D6128AEAC06}">
+                      <cell id="{FCAC701B-EB49-4F11-A08F-67474D697C0F}">
                         <labels>
                           <label description="Priority (Group)" languagecode="1033" />
                         </labels>
@@ -52,7 +52,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{E63281CD-BE15-4EA2-BB3E-5E1EE989AA79}">
+                      <cell id="{44B66BA2-330F-4C79-8925-DF6F226844B9}">
                         <labels>
                           <label description="User (User override)" languagecode="1033" />
                         </labels>
@@ -60,7 +60,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{75905FCD-F56E-44BE-9C0B-71439DDE8534}">
+                      <cell id="{EC864105-68CD-4543-BA8E-EDBF0ED5FA72}">
                         <labels>
                           <label description="Pilot Team (Global)" languagecode="1033" />
                         </labels>
@@ -69,13 +69,13 @@
                     </row>
                   </rows>
                 </section>
-                <section name="sec_scopes" showlabel="true" showbar="false" id="{46AB125A-08C1-4A38-A085-E3F69B3B4510}" columns="1">
+                <section name="sec_scopes" showlabel="true" showbar="false" id="{8CADF612-3214-4F9A-9B05-1A2D08CE2017}" columns="1">
                   <labels>
                     <label description="Scopes (Group profiles: applies to members of any of these teams / business units)" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{1A212648-D537-4735-80AE-AC85B7E89993}" colspan="2" rowspan="8">
+                      <cell id="{14351B0A-DDB5-44CB-A848-EC5E64F34728}" colspan="2" rowspan="8">
                         <labels>
                           <label description="Scopes" languagecode="1033" />
                         </labels>
@@ -103,13 +103,13 @@
                     <row />
                   </rows>
                 </section>
-                <section name="sec_log" showlabel="true" showbar="false" id="{8EC29E3E-FBFB-46CA-98BC-9FDCDA290961}" columns="1">
+                <section name="sec_log" showlabel="true" showbar="false" id="{3067AC74-8816-4B70-938D-E4915BDB92CB}" columns="1">
                   <labels>
                     <label description="Recent changes caused by this profile" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{77AADCC8-B4B6-4D70-B7B3-848466F3F3AC}" colspan="2" rowspan="8">
+                      <cell id="{7FAEF90F-8232-4FBD-BD11-526B6DA53AE6}" colspan="2" rowspan="8">
                         <labels>
                           <label description="Log" languagecode="1033" />
                         </labels>
@@ -141,20 +141,20 @@
             </column>
           </columns>
         </tab>
-        <tab name="tab_regional" id="{8FE41109-10D2-47DB-8352-E4789234F764}" expanded="true" showlabel="true">
+        <tab name="tab_regional" id="{D3AF2CFC-8305-438A-A63D-30AF42E516C5}" expanded="true" showlabel="true">
           <labels>
             <label description="Regional" languagecode="1033" />
           </labels>
           <columns>
             <column width="100%">
               <sections>
-                <section name="sec_regional" showlabel="true" showbar="false" id="{93CFDDA5-F4DF-457F-849A-771E929B4EF2}" columns="1">
+                <section name="sec_regional" showlabel="true" showbar="false" id="{FE39ABFF-7778-473F-9136-1237AAE3054B}" columns="1">
                   <labels>
                     <label description="Regional (value | Inherit / Default / Locked)" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{C65083CC-BE5B-4592-8FDA-5A528C74D395}">
+                      <cell id="{912F4198-1015-4C65-9F95-5B2FCA2610E5}">
                         <labels>
                           <label description="Time Zone" languagecode="1033" />
                         </labels>
@@ -162,7 +162,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{41EC4EBE-E43B-4789-9B64-7B2E800C5D95}">
+                      <cell id="{A5AE111D-3F80-4A52-85B6-1EB278524662}">
                         <labels>
                           <label description="Time Zone: mode" languagecode="1033" />
                         </labels>
@@ -170,7 +170,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{779FB3AA-5B05-4715-8E22-CB1065834190}">
+                      <cell id="{E0DDA618-19C9-4F2B-9B31-FFF53A1EA9E2}">
                         <labels>
                           <label description="Locale (Format)" languagecode="1033" />
                         </labels>
@@ -178,7 +178,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{E6F19416-CA92-4BD6-8C6E-6445B8948D7D}">
+                      <cell id="{B9CBF4EA-57E0-4BAF-8D4A-D7B1A8962E89}">
                         <labels>
                           <label description="Locale (Format): mode" languagecode="1033" />
                         </labels>
@@ -186,7 +186,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{C2319828-1D86-413F-98DD-38A460F3F90B}">
+                      <cell id="{6371422B-9AB3-48EA-B54A-3F578B2982A2}">
                         <labels>
                           <label description="User Interface Language" languagecode="1033" />
                         </labels>
@@ -194,7 +194,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{311FB239-87C9-4C8B-A5BB-88F40B0F307D}">
+                      <cell id="{4EF03F13-4F6E-48C4-9191-78F537B9ABB9}">
                         <labels>
                           <label description="User Interface Language: mode" languagecode="1033" />
                         </labels>
@@ -202,7 +202,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{BE3482CD-0F01-4ED1-852C-E19EA9C82834}">
+                      <cell id="{41B9397D-E08F-4C81-8F53-F75D016251E5}">
                         <labels>
                           <label description="Help Language" languagecode="1033" />
                         </labels>
@@ -210,7 +210,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{E9C95AC6-A957-439C-9B71-B93667190FAB}">
+                      <cell id="{224212FC-3D97-4280-8420-554C917123EB}">
                         <labels>
                           <label description="Help Language: mode" languagecode="1033" />
                         </labels>
@@ -218,7 +218,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{2A4F7F2A-8FD8-49F8-BB92-F8F2CB73BAE2}">
+                      <cell id="{920A5E6E-52EB-4892-9424-2EE25A04751F}">
                         <labels>
                           <label description="Default Country Code" languagecode="1033" />
                         </labels>
@@ -226,7 +226,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{7008FB2F-A819-424F-B815-476FEE468C4D}">
+                      <cell id="{380245B9-6395-4B0D-BCBF-324E8EAD5176}">
                         <labels>
                           <label description="Default Country Code: mode" languagecode="1033" />
                         </labels>
@@ -234,7 +234,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{8ED1C5AF-CACE-431F-A5F1-CBB643D0796C}">
+                      <cell id="{016C2D65-10B3-4736-95E8-86B60169C437}">
                         <labels>
                           <label description="Enable Default Country Code" languagecode="1033" />
                         </labels>
@@ -242,7 +242,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{6FED8C67-5ABB-4AB4-A240-BF06BDDDB582}">
+                      <cell id="{FC800490-7489-4F1F-B548-0ED556121D0F}">
                         <labels>
                           <label description="Enable Default Country Code: mode" languagecode="1033" />
                         </labels>
@@ -255,20 +255,20 @@
             </column>
           </columns>
         </tab>
-        <tab name="tab_formats" id="{2DF0E108-6211-4810-8032-25E52CD0649F}" expanded="true" showlabel="true">
+        <tab name="tab_formats" id="{D042B6DE-F41D-472D-9A73-C35F29C931EB}" expanded="true" showlabel="true">
           <labels>
             <label description="Formats" languagecode="1033" />
           </labels>
           <columns>
             <column width="100%">
               <sections>
-                <section name="sec_formats" showlabel="true" showbar="false" id="{19E3103C-5EA6-4D4A-A7E0-D308098D9428}" columns="1">
+                <section name="sec_formats" showlabel="true" showbar="false" id="{328FD269-4E48-4D2C-9A39-A5E39BE86A86}" columns="1">
                   <labels>
                     <label description="Formats (value | Inherit / Default / Locked)" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{41B9D3EE-2762-4A61-8DC2-119C7C706DE2}">
+                      <cell id="{55CCD97D-A932-4C6D-8DB3-334BDD6D44BB}">
                         <labels>
                           <label description="Calendar Type" languagecode="1033" />
                         </labels>
@@ -276,7 +276,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{799948EB-E19E-42B0-AB09-DE1FD498936F}">
+                      <cell id="{A9C3A7DB-C59B-41BD-ADE9-D80FD165D165}">
                         <labels>
                           <label description="Calendar Type: mode" languagecode="1033" />
                         </labels>
@@ -284,7 +284,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{317665A2-F7F8-40DA-898F-42FC8177856A}">
+                      <cell id="{B9B0650C-7DBD-4B4C-9A6D-CFCADA8E3490}">
                         <labels>
                           <label description="Date Format Code" languagecode="1033" />
                         </labels>
@@ -292,7 +292,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{C6600062-7F06-46DA-9388-968875238387}">
+                      <cell id="{65D100DA-55FC-41B2-863E-519F67236CF3}">
                         <labels>
                           <label description="Date Format Code: mode" languagecode="1033" />
                         </labels>
@@ -300,7 +300,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{ADCC1114-5109-4AEF-8B49-591EC0C2C4B0}">
+                      <cell id="{2F0F9305-19F6-44AD-89B4-156559B2D4CA}">
                         <labels>
                           <label description="Date Format" languagecode="1033" />
                         </labels>
@@ -308,7 +308,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{A1DE270E-27A9-4B86-BA60-DAF3B746B01E}">
+                      <cell id="{DB2A6CF5-EEE9-4B15-837E-566699FF6B4A}">
                         <labels>
                           <label description="Date Format: mode" languagecode="1033" />
                         </labels>
@@ -316,7 +316,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{1F649CBD-B97D-4312-9821-497C67F7CD59}">
+                      <cell id="{02513D24-8C3A-451D-8FF5-F39D16306650}">
                         <labels>
                           <label description="Long Date Format Code" languagecode="1033" />
                         </labels>
@@ -324,7 +324,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{5BED8718-2B5E-48E2-8600-ED40197BFC5E}">
+                      <cell id="{0EDD1CBB-BE64-482E-B82D-0F971A0CDE45}">
                         <labels>
                           <label description="Long Date Format Code: mode" languagecode="1033" />
                         </labels>
@@ -332,7 +332,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{2353E6D6-CDDB-4796-986F-6D6043C22B31}">
+                      <cell id="{8AFF7981-932F-4B8E-B706-61841B99620B}">
                         <labels>
                           <label description="Date Separator" languagecode="1033" />
                         </labels>
@@ -340,7 +340,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{269051A5-12F6-43C3-AC97-E338607E31F5}">
+                      <cell id="{A65E7E03-2B96-44D8-BA8F-55840CB98637}">
                         <labels>
                           <label description="Date Separator: mode" languagecode="1033" />
                         </labels>
@@ -348,7 +348,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{5CD7805C-B4A2-432F-8DF4-6A44365592C9}">
+                      <cell id="{4BB6F8BE-B43E-4147-9EAE-D1BDECF6AC75}">
                         <labels>
                           <label description="Time Format Code" languagecode="1033" />
                         </labels>
@@ -356,7 +356,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{63EB6DA3-F40A-45CD-85C4-21618D305B3E}">
+                      <cell id="{B2FC6A49-898A-4AED-AC00-D4E82A541124}">
                         <labels>
                           <label description="Time Format Code: mode" languagecode="1033" />
                         </labels>
@@ -364,7 +364,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{3CDCE7F0-D168-45BE-905D-BDCD5930E8FD}">
+                      <cell id="{0F5C30BA-C035-482E-93EA-CFC5667D41D0}">
                         <labels>
                           <label description="Time Format" languagecode="1033" />
                         </labels>
@@ -372,7 +372,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{8C418A59-CE94-48DA-B4BB-7687FCAA3910}">
+                      <cell id="{979A3459-2CAA-4D8F-80B0-6E120C167FB3}">
                         <labels>
                           <label description="Time Format: mode" languagecode="1033" />
                         </labels>
@@ -380,7 +380,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{3A91C888-8A83-403D-BE44-0D0ECE4FA6FC}">
+                      <cell id="{91D6A02D-C14C-4A14-94D1-DBB884F728D8}">
                         <labels>
                           <label description="Time Separator" languagecode="1033" />
                         </labels>
@@ -388,7 +388,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{7E26153E-1FD6-4A74-A9E7-F262706C22A3}">
+                      <cell id="{96F68FAB-1589-4C85-8116-07C9A1CD1D5C}">
                         <labels>
                           <label description="Time Separator: mode" languagecode="1033" />
                         </labels>
@@ -396,7 +396,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{FF0C7C78-39BD-409C-B0D0-EE716F905C49}">
+                      <cell id="{3670DC44-CE25-4704-8D4B-6C8DD9CD81E7}">
                         <labels>
                           <label description="AM Designator" languagecode="1033" />
                         </labels>
@@ -404,7 +404,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{02C693F3-ABF6-4626-872A-515EDDA6C1BE}">
+                      <cell id="{11E5F359-7F5A-4B62-A275-A8C55008C84F}">
                         <labels>
                           <label description="AM Designator: mode" languagecode="1033" />
                         </labels>
@@ -412,7 +412,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{EBF7414D-7F6A-42B0-ACA1-3FA6418B0521}">
+                      <cell id="{7753567E-A91F-411F-B33C-6D8C084C182D}">
                         <labels>
                           <label description="PM Designator" languagecode="1033" />
                         </labels>
@@ -420,7 +420,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{AF2819B6-85AA-416C-ADC1-6CE6A8AF39FF}">
+                      <cell id="{A834A281-A675-41C9-9BF2-82A9379E879B}">
                         <labels>
                           <label description="PM Designator: mode" languagecode="1033" />
                         </labels>
@@ -428,7 +428,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{DA1BE019-CA34-4C60-9DFB-B52A66335595}">
+                      <cell id="{C3115C4B-DDE4-4C65-AED9-A1A8975652DC}">
                         <labels>
                           <label description="Show Week Numbers" languagecode="1033" />
                         </labels>
@@ -436,7 +436,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{6FFC8AF8-704E-4A39-ADC0-6CC21767FC01}">
+                      <cell id="{D44A4D4D-4243-4FFB-801F-A1EDCFAFABC1}">
                         <labels>
                           <label description="Show Week Numbers: mode" languagecode="1033" />
                         </labels>
@@ -444,7 +444,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{C098E348-E442-4E3B-BAEC-F4D634E1455C}">
+                      <cell id="{1BC999F1-9535-4180-BC79-4512A4B734CC}">
                         <labels>
                           <label description="Decimal Symbol" languagecode="1033" />
                         </labels>
@@ -452,7 +452,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{AA7ABED4-8215-48DE-9ED3-E4A895976B33}">
+                      <cell id="{2AD318C3-4849-4EA4-84A2-DA8121DCAB79}">
                         <labels>
                           <label description="Decimal Symbol: mode" languagecode="1033" />
                         </labels>
@@ -460,7 +460,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{A7C59212-7F26-494A-A8BB-3F807493DD00}">
+                      <cell id="{445D238B-5C81-4011-819B-82E42B45176E}">
                         <labels>
                           <label description="Digit Grouping Symbol" languagecode="1033" />
                         </labels>
@@ -468,7 +468,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{D34D543C-CF02-4F52-8860-CAC169CA25EE}">
+                      <cell id="{36F0A20A-0831-4C63-ADEF-15A55FB26D0F}">
                         <labels>
                           <label description="Digit Grouping Symbol: mode" languagecode="1033" />
                         </labels>
@@ -476,7 +476,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{EE14654B-E9AD-48E2-AE8D-97A6E5DE2062}">
+                      <cell id="{BAEA4440-4A2A-4158-9570-CAEE5168B071}">
                         <labels>
                           <label description="Digit Grouping" languagecode="1033" />
                         </labels>
@@ -484,7 +484,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{0C46B113-67BB-4A70-981A-4997704B2DBD}">
+                      <cell id="{38C858F5-CD99-4206-849B-3A42C2B4ADA6}">
                         <labels>
                           <label description="Digit Grouping: mode" languagecode="1033" />
                         </labels>
@@ -492,7 +492,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{00296980-1DEE-455B-8CA5-371E4181260F}">
+                      <cell id="{8E7929AD-591E-449B-96E0-440DEF45D2AD}">
                         <labels>
                           <label description="Negative Number Format" languagecode="1033" />
                         </labels>
@@ -500,7 +500,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{F538723A-D77E-4307-BBBC-2A7326FC0BD1}">
+                      <cell id="{71EE9896-73B9-4DE6-ACE8-F2995B914161}">
                         <labels>
                           <label description="Negative Number Format: mode" languagecode="1033" />
                         </labels>
@@ -508,7 +508,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{D0D83EF4-3DF4-4DEB-903F-15B7A27E1C21}">
+                      <cell id="{33B88919-4A09-4439-8C70-4412D924E851}">
                         <labels>
                           <label description="Currency Format" languagecode="1033" />
                         </labels>
@@ -516,7 +516,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{A472FB65-9FC3-4791-B846-8C7AB4F4BB09}">
+                      <cell id="{84955615-6536-4872-B569-F8DD256C908F}">
                         <labels>
                           <label description="Currency Format: mode" languagecode="1033" />
                         </labels>
@@ -524,7 +524,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{181B1DC8-2E67-4B4D-BB62-766F729092B1}">
+                      <cell id="{C9AF328C-F10B-4F80-A1D7-3DA2A873649A}">
                         <labels>
                           <label description="Currency Symbol" languagecode="1033" />
                         </labels>
@@ -532,7 +532,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{8F3B623F-CC0E-4DEB-8FAF-41D2954AF2AD}">
+                      <cell id="{7AD35A8F-0D4B-4901-8C9C-80981C50B618}">
                         <labels>
                           <label description="Currency Symbol: mode" languagecode="1033" />
                         </labels>
@@ -540,7 +540,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{76255D6C-4B96-455C-AAEF-959A7247FFF0}">
+                      <cell id="{1DC0E2C2-7F7A-4A8F-A900-9109FECD8381}">
                         <labels>
                           <label description="Currency Decimal Precision" languagecode="1033" />
                         </labels>
@@ -548,7 +548,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{853F28C0-1F80-47CF-946F-5E8A16E14CCC}">
+                      <cell id="{9BCDAB68-FD6C-4C57-8256-05BA51D54F2C}">
                         <labels>
                           <label description="Currency Decimal Precision: mode" languagecode="1033" />
                         </labels>
@@ -556,7 +556,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{1BAA06AA-1C45-46FE-B2E6-C38963237BC6}">
+                      <cell id="{2A8AAC73-95C2-462D-95B1-6E5938AEBA88}">
                         <labels>
                           <label description="Negative Currency Format" languagecode="1033" />
                         </labels>
@@ -564,7 +564,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{0ADFC1D7-F423-4000-A712-57B4DCDF0FB5}">
+                      <cell id="{94BD5674-013E-4038-A5F7-6761678EB28F}">
                         <labels>
                           <label description="Negative Currency Format: mode" languagecode="1033" />
                         </labels>
@@ -572,7 +572,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{5B8EEC1F-754B-4960-A00B-1285AF2A9A30}">
+                      <cell id="{4406150D-E2F3-4A75-AEA0-BCA87E4445F5}">
                         <labels>
                           <label description="Pricing Decimal Precision" languagecode="1033" />
                         </labels>
@@ -580,7 +580,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{AE40C560-5972-4B57-86A3-6874C4BCDA7C}">
+                      <cell id="{89B7E64F-4EED-4653-BF1C-F1C1DCFA7430}">
                         <labels>
                           <label description="Pricing Decimal Precision: mode" languagecode="1033" />
                         </labels>
@@ -588,7 +588,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{E3D13F4A-4390-4869-B435-24D24DAF4387}">
+                      <cell id="{20998604-BA81-482F-AFE4-7516CF43F6BD}">
                         <labels>
                           <label description="Full Name Format" languagecode="1033" />
                         </labels>
@@ -596,7 +596,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{D88F3F94-7604-4DB9-80B1-62D9BA014AC5}">
+                      <cell id="{A18B2A53-BCBE-47D7-BA1D-EC2B48867C9B}">
                         <labels>
                           <label description="Full Name Format: mode" languagecode="1033" />
                         </labels>
@@ -604,7 +604,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{DD2EE4BA-B5FD-448F-8D51-714DF0F1E78A}">
+                      <cell id="{0479A4FC-CC14-441C-A17E-9DA51640B56B}">
                         <labels>
                           <label description="Default Currency" languagecode="1033" />
                         </labels>
@@ -612,7 +612,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{66E9D0DC-1ECF-4421-B8F8-3145B0180E68}">
+                      <cell id="{DC772245-2F91-44B4-B35A-6F6D3A460129}">
                         <labels>
                           <label description="Default Currency: mode" languagecode="1033" />
                         </labels>
@@ -625,20 +625,20 @@
             </column>
           </columns>
         </tab>
-        <tab name="tab_calendar" id="{649DDAB8-ADF8-4FAE-AAE8-0EFD227D5E20}" expanded="true" showlabel="true">
+        <tab name="tab_calendar" id="{40765B06-57E7-45AA-8561-372AF80BD72A}" expanded="true" showlabel="true">
           <labels>
             <label description="Calendar" languagecode="1033" />
           </labels>
           <columns>
             <column width="100%">
               <sections>
-                <section name="sec_calendar" showlabel="true" showbar="false" id="{0DDA8A5B-CAAD-494C-8FC0-841FE28DC078}" columns="1">
+                <section name="sec_calendar" showlabel="true" showbar="false" id="{246CFA5D-F4A6-4CE5-904E-95238061F58D}" columns="1">
                   <labels>
                     <label description="Calendar (value | Inherit / Default / Locked)" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{312950B9-DBAA-4BA2-ACCC-520673C7CD74}">
+                      <cell id="{D0CAB4BF-DEB0-4EBB-99EF-ECA6C9B8BDF6}">
                         <labels>
                           <label description="Work Day Start Time" languagecode="1033" />
                         </labels>
@@ -646,7 +646,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{EF72FC16-1DE5-4721-BFA7-F26717982DC0}">
+                      <cell id="{6AE347DE-7A6A-477B-B7C5-70DE318E07FA}">
                         <labels>
                           <label description="Work Day Start Time: mode" languagecode="1033" />
                         </labels>
@@ -654,7 +654,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{A08F66B7-FC35-4B9E-9E3F-B7FBE6F42E48}">
+                      <cell id="{C4B7A501-88E1-4D42-BD97-70AC01C0AFA1}">
                         <labels>
                           <label description="Work Day End Time" languagecode="1033" />
                         </labels>
@@ -662,7 +662,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{77BB9A86-4D2C-4BFD-850F-61D1CE6A65F1}">
+                      <cell id="{39F8E5C0-30B4-4231-A68B-5C19FDB9041B}">
                         <labels>
                           <label description="Work Day End Time: mode" languagecode="1033" />
                         </labels>
@@ -670,7 +670,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{940C9E90-9AE7-4352-83D4-5F45006ABC76}">
+                      <cell id="{810C515B-E1E0-4E3B-BD50-B447BE342A28}">
                         <labels>
                           <label description="Default Calendar View" languagecode="1033" />
                         </labels>
@@ -678,7 +678,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{34114257-47F8-44B1-AE55-E52D031B4D57}">
+                      <cell id="{1F66D2F7-CCFC-4DBE-8615-AB61A399BA18}">
                         <labels>
                           <label description="Default Calendar View: mode" languagecode="1033" />
                         </labels>
@@ -691,20 +691,20 @@
             </column>
           </columns>
         </tab>
-        <tab name="tab_general" id="{23E6050D-0CC7-4D6A-96E1-4CECC0D40DD6}" expanded="true" showlabel="true">
+        <tab name="tab_general" id="{DE7D4C99-1FCC-473C-9BAE-A1953E012407}" expanded="true" showlabel="true">
           <labels>
             <label description="General" languagecode="1033" />
           </labels>
           <columns>
             <column width="100%">
               <sections>
-                <section name="sec_general" showlabel="true" showbar="false" id="{56996448-772D-4C49-81E7-BD44190DC4A5}" columns="1">
+                <section name="sec_general" showlabel="true" showbar="false" id="{28BFDC88-5E31-4A39-AB6B-A8B1C2FF01C9}" columns="1">
                   <labels>
                     <label description="General (value | Inherit / Default / Locked)" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{91BDF52D-6805-4E08-8EF8-CBA2BC0F4D82}">
+                      <cell id="{D680B58B-2A41-4F50-B22B-58BEC36FA39B}">
                         <labels>
                           <label description="Records Per Page" languagecode="1033" />
                         </labels>
@@ -712,7 +712,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{FABC86C2-8B00-406D-AA3E-E000C8CD6F20}">
+                      <cell id="{B79BA165-5D07-41A9-9316-E15BAF7D3E72}">
                         <labels>
                           <label description="Records Per Page: mode" languagecode="1033" />
                         </labels>
@@ -720,7 +720,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{D84FF714-C03D-40D0-A293-0CEA14F4DEB1}">
+                      <cell id="{A4FDE2C7-CE58-4BEF-BE87-E43ECE864559}">
                         <labels>
                           <label description="Default Dashboard" languagecode="1033" />
                         </labels>
@@ -728,7 +728,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{5DF92497-0CDB-4520-83AE-7EC238BA4048}">
+                      <cell id="{5A977D1D-2AE2-451A-952B-AF51808072E8}">
                         <labels>
                           <label description="Default Dashboard: mode" languagecode="1033" />
                         </labels>
@@ -736,7 +736,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{6E15333B-0E25-4B40-9660-D078AF5D29F8}">
+                      <cell id="{9A8DEB71-C79D-46B3-8BF3-B0019D1EA658}">
                         <labels>
                           <label description="Default Search Experience" languagecode="1033" />
                         </labels>
@@ -744,7 +744,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{A0341D99-7223-4D25-A7B0-7F2D98E1011E}">
+                      <cell id="{CB570EEC-05C2-4397-8A6F-062BADC0DE88}">
                         <labels>
                           <label description="Default Search Experience: mode" languagecode="1033" />
                         </labels>
@@ -752,7 +752,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{498E1C1A-A761-4E54-A44F-9BB74D2B1785}">
+                      <cell id="{761B8B1C-2D48-43E3-9CC1-D0DD9E18C0CB}">
                         <labels>
                           <label description="Form Mode" languagecode="1033" />
                         </labels>
@@ -760,7 +760,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{153681F2-A6AC-4B7B-9804-6DEB13079F5F}">
+                      <cell id="{3630C722-C564-4522-BBB9-EDF6AEB9942A}">
                         <labels>
                           <label description="Form Mode: mode" languagecode="1033" />
                         </labels>
@@ -768,7 +768,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{A142B735-5D7F-4948-B042-471FC399FACF}">
+                      <cell id="{35C15992-67A7-4A07-919A-33D6854C360D}">
                         <labels>
                           <label description="Display Density" languagecode="1033" />
                         </labels>
@@ -776,7 +776,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{C9F7E521-9FBB-41D1-8292-5DF639E0D11F}">
+                      <cell id="{D3FB0FBC-9B0D-404C-9FEB-4F587E07F7AF}">
                         <labels>
                           <label description="Display Density: mode" languagecode="1033" />
                         </labels>
@@ -784,7 +784,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{EAE27B8A-6975-4FD0-9593-727609FAE20B}">
+                      <cell id="{9C555812-3673-4E74-B1B2-D49A058D4DEF}">
                         <labels>
                           <label description="Default Pane" languagecode="1033" />
                         </labels>
@@ -792,7 +792,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{40BC7B40-2951-4E99-A1C3-47017B247A46}">
+                      <cell id="{AD66E1FE-52EE-40A7-BA39-EEEBA2EF1C5B}">
                         <labels>
                           <label description="Default Pane: mode" languagecode="1033" />
                         </labels>
@@ -800,7 +800,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{07FE5FEA-8276-4BCE-932D-FAFFE534DF74}">
+                      <cell id="{97B5E1CE-8E60-4A5D-838D-A4AA34E2C92D}">
                         <labels>
                           <label description="Default Tab" languagecode="1033" />
                         </labels>
@@ -808,7 +808,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{053A8CD2-386C-4C1F-802C-B05424049102}">
+                      <cell id="{E28C66D2-E41F-4A9C-B1A7-E67C99B6B9B2}">
                         <labels>
                           <label description="Default Tab: mode" languagecode="1033" />
                         </labels>
@@ -816,7 +816,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{6F184FD2-EBA2-410C-8582-47871E8AC635}">
+                      <cell id="{6FF53884-C91E-4487-BF20-F29DF5D0CDAD}">
                         <labels>
                           <label description="Home Page Layout" languagecode="1033" />
                         </labels>
@@ -824,7 +824,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{FC5C2AB8-A984-4A04-9BBC-4A14D8375451}">
+                      <cell id="{6F2A898D-87B8-4A68-A8DD-345FC655CC6E}">
                         <labels>
                           <label description="Home Page Layout: mode" languagecode="1033" />
                         </labels>
@@ -832,7 +832,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{FB6213F8-F87C-4403-A9BA-6B314A58F6F9}">
+                      <cell id="{54EC4FB7-1454-4ECB-BE5B-3036D4E3FB08}">
                         <labels>
                           <label description="Advanced Find Mode" languagecode="1033" />
                         </labels>
@@ -840,7 +840,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{BC1C9C4B-9FFE-423E-8FDE-A0BA08273E5C}">
+                      <cell id="{50B51D43-EB33-4A3E-B3BF-BA13F3DC9E78}">
                         <labels>
                           <label description="Advanced Find Mode: mode" languagecode="1033" />
                         </labels>
@@ -848,7 +848,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{2E5D5C7F-980F-4D2E-9107-85911B36F32A}">
+                      <cell id="{8AD0445A-E783-46B6-9443-F0287158CF5B}">
                         <labels>
                           <label description="Visualization Pane Layout" languagecode="1033" />
                         </labels>
@@ -856,7 +856,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{905160E5-7B9F-4884-8F9A-2CFF6D022B9E}">
+                      <cell id="{FDBF5A4F-9FC9-4873-BCF7-FEB392ACFD3E}">
                         <labels>
                           <label description="Visualization Pane Layout: mode" languagecode="1033" />
                         </labels>
@@ -864,7 +864,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{610FA4B0-03CB-4D1A-8EBD-DA9957A7755F}">
+                      <cell id="{678EA3A2-15FF-4931-AC23-3BFC1C4CB9F2}">
                         <labels>
                           <label description="Guided Help" languagecode="1033" />
                         </labels>
@@ -872,7 +872,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{6F30C225-BF19-4667-9E89-2E9620FCFB77}">
+                      <cell id="{CB5E5342-2244-4C38-9A53-5E846E020870}">
                         <labels>
                           <label description="Guided Help: mode" languagecode="1033" />
                         </labels>
@@ -880,7 +880,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{F031D677-5A4D-4829-94D6-CBDEF34A281C}">
+                      <cell id="{9ED66D74-546C-4540-8FEE-AB17FD1C7BE5}">
                         <labels>
                           <label description="Report Script Errors" languagecode="1033" />
                         </labels>
@@ -888,7 +888,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{7C4DC6F3-70F2-4800-A7B7-6B4CFD4C96EE}">
+                      <cell id="{B6EAF92D-4D22-4B6B-898E-BAFCC501966D}">
                         <labels>
                           <label description="Report Script Errors: mode" languagecode="1033" />
                         </labels>
@@ -896,7 +896,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{37545E52-F6D0-41D8-8EF2-53EBD6566E79}">
+                      <cell id="{6BB90048-60F7-4B29-BECC-A8DA884690AC}">
                         <labels>
                           <label description="Excel Export Data Validation" languagecode="1033" />
                         </labels>
@@ -904,7 +904,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{62CA0DE4-6915-4134-99BE-067B94566416}">
+                      <cell id="{7FA4D83E-B124-4EB5-BA48-3C01A75B96A1}">
                         <labels>
                           <label description="Excel Export Data Validation: mode" languagecode="1033" />
                         </labels>
@@ -912,7 +912,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{F3F61D02-442E-42CB-9E90-C22048CF6383}">
+                      <cell id="{6AEE1BC8-F4E7-422C-A4D7-DF53C005BB9F}">
                         <labels>
                           <label description="Model App Release Channel" languagecode="1033" />
                         </labels>
@@ -920,7 +920,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{9674E84F-A643-4586-987C-127B2A0A2C01}">
+                      <cell id="{05416308-2EE7-4CBA-B7AE-694B2BFD70EA}">
                         <labels>
                           <label description="Model App Release Channel: mode" languagecode="1033" />
                         </labels>
@@ -928,7 +928,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{D72DA38D-3E71-4C2B-98AC-DE9239A804CE}">
+                      <cell id="{9C3F89ED-0AEA-491F-9ED5-B0591DBBAC19}">
                         <labels>
                           <label description="Preferred Solution" languagecode="1033" />
                         </labels>
@@ -936,7 +936,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{F5A3F786-4864-49AE-B06C-ABBD9229A6EA}">
+                      <cell id="{4FA7E599-A924-48D4-BF17-241B4672ED45}">
                         <labels>
                           <label description="Preferred Solution: mode" languagecode="1033" />
                         </labels>
@@ -949,20 +949,20 @@
             </column>
           </columns>
         </tab>
-        <tab name="tab_email" id="{27255836-831E-43BC-806F-D22B80398902}" expanded="true" showlabel="true">
+        <tab name="tab_email" id="{17E8DD29-89B4-4AE6-BA9B-4F78BE034677}" expanded="true" showlabel="true">
           <labels>
             <label description="Email" languagecode="1033" />
           </labels>
           <columns>
             <column width="100%">
               <sections>
-                <section name="sec_email" showlabel="true" showbar="false" id="{C458BA7F-9642-45CA-93F6-C504706F10D9}" columns="1">
+                <section name="sec_email" showlabel="true" showbar="false" id="{6AF8C7CF-FACD-4A07-8900-8697A38739C9}" columns="1">
                   <labels>
                     <label description="Email (value | Inherit / Default / Locked)" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{6493D898-F874-41C6-922F-9CFC34E5402F}">
+                      <cell id="{56724448-BDE0-4F92-9697-3DD0B43C5F73}">
                         <labels>
                           <label description="Incoming Email Filtering" languagecode="1033" />
                         </labels>
@@ -970,7 +970,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{E8B3835D-7C7A-482B-B109-351516A6A903}">
+                      <cell id="{61C1C9B7-C88B-4AE7-A549-68BFA644D39F}">
                         <labels>
                           <label description="Incoming Email Filtering: mode" languagecode="1033" />
                         </labels>
@@ -978,7 +978,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{289CE3D6-3ACA-4AB3-AC32-4794C8322992}">
+                      <cell id="{6527FB92-97B8-49B7-ABB7-82372C2FB565}">
                         <labels>
                           <label description="Ignore Unsolicited Email" languagecode="1033" />
                         </labels>
@@ -986,7 +986,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{4295727E-C23F-4B04-9024-7370C86BBF78}">
+                      <cell id="{52ED9956-68FB-4CD1-B503-F07F2D96303E}">
                         <labels>
                           <label description="Ignore Unsolicited Email: mode" languagecode="1033" />
                         </labels>
@@ -994,7 +994,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{76DE5749-3F49-443F-94AB-13157283284B}">
+                      <cell id="{2C04764F-B04E-4452-9AD2-AEB365920558}">
                         <labels>
                           <label description="Email Conversation View" languagecode="1033" />
                         </labels>
@@ -1002,7 +1002,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{03FE2CFB-67E2-4203-98B9-8A3F92C1FB7D}">
+                      <cell id="{7363E4A4-914E-422C-96A1-8585B883D9FA}">
                         <labels>
                           <label description="Email Conversation View: mode" languagecode="1033" />
                         </labels>
@@ -1010,7 +1010,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{ACACA70B-254C-4D45-8FF1-2213CD5E5650}">
+                      <cell id="{D009FFD5-31B7-474D-A39C-4CF8B1D72537}">
                         <labels>
                           <label description="Allow Others to Send on My Behalf" languagecode="1033" />
                         </labels>
@@ -1018,7 +1018,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{5CFA895F-2035-4651-AC30-9B6FDCC9DAA0}">
+                      <cell id="{19C02C1C-EA34-42B8-A6E9-EA93F57BB468}">
                         <labels>
                           <label description="Allow Others to Send on My Behalf: mode" languagecode="1033" />
                         </labels>
@@ -1026,7 +1026,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{AF7B33A6-A859-46C8-A941-0506921BF485}">
+                      <cell id="{94B8B8DA-2D82-4BCB-AF56-4EEAD010D21B}">
                         <labels>
                           <label description="Auto-create Contact on Promote" languagecode="1033" />
                         </labels>
@@ -1034,7 +1034,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{59052E76-5EED-4089-83B7-97156B2BC67B}">
+                      <cell id="{E47D8160-CB81-4B0E-B041-D7D9DEA54658}">
                         <labels>
                           <label description="Auto-create Contact on Promote: mode" languagecode="1033" />
                         </labels>
@@ -1042,7 +1042,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{C0A19100-5CA0-4EB7-BA1D-C0D40533889D}">
+                      <cell id="{0B320CA7-1561-4E63-95E1-BBA4ECBC0319}">
                         <labels>
                           <label description="Auto Data Capture" languagecode="1033" />
                         </labels>
@@ -1050,7 +1050,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{F6E2E434-5AF1-441B-B8EE-975946D2437F}">
+                      <cell id="{A6BF201C-9898-467D-8A96-51B6FD929ACA}">
                         <labels>
                           <label description="Auto Data Capture: mode" languagecode="1033" />
                         </labels>
@@ -1063,20 +1063,20 @@
             </column>
           </columns>
         </tab>
-        <tab name="tab_sync" id="{17407D48-73C9-418F-BAFD-BB3D8087EDCB}" expanded="true" showlabel="true">
+        <tab name="tab_sync" id="{50D0564D-2CB8-4A9E-B70B-4E5AC5CEB8FA}" expanded="true" showlabel="true">
           <labels>
             <label description="Sync" languagecode="1033" />
           </labels>
           <columns>
             <column width="100%">
               <sections>
-                <section name="sec_sync" showlabel="true" showbar="false" id="{463D2A9D-F0E3-4D36-8023-B4F50DB4B01E}" columns="1">
+                <section name="sec_sync" showlabel="true" showbar="false" id="{EF13005C-B6EF-43B9-BCE8-05D47ABA46F5}" columns="1">
                   <labels>
                     <label description="Sync (value | Inherit / Default / Locked)" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{FFD19D9B-EDEB-488C-A99D-392D9E62DAF6}">
+                      <cell id="{9D35C702-06B3-4724-986B-31C0B4F08DC2}">
                         <labels>
                           <label description="Use Dynamics Form for Appointment" languagecode="1033" />
                         </labels>
@@ -1084,7 +1084,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{BECB8B4B-10E4-46C8-92AC-CBEC383DEB9C}">
+                      <cell id="{0C2D4C90-AF2C-4208-A6ED-82C462723944}">
                         <labels>
                           <label description="Use Dynamics Form for Appointment: mode" languagecode="1033" />
                         </labels>
@@ -1092,7 +1092,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{1B48ABA6-CEB3-4BA4-9F2A-BDCCBA94165A}">
+                      <cell id="{D812AAEE-CABA-42F7-9A00-9026962E8AF1}">
                         <labels>
                           <label description="Use Dynamics Form for Contact" languagecode="1033" />
                         </labels>
@@ -1100,7 +1100,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{A515D450-3AB8-400C-95DC-0DB8127094A0}">
+                      <cell id="{4985AE14-4C1E-404E-81EE-9C8BC98A7E14}">
                         <labels>
                           <label description="Use Dynamics Form for Contact: mode" languagecode="1033" />
                         </labels>
@@ -1108,7 +1108,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{2C2CEBB0-5CF4-49A7-AB03-74117FB85F01}">
+                      <cell id="{E8A2FD46-F2BE-4D13-8A3E-A7DE86E7920D}">
                         <labels>
                           <label description="Use Dynamics Form for Email" languagecode="1033" />
                         </labels>
@@ -1116,7 +1116,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{2BA57474-5B85-4E33-9A6C-19E4C2DA76A6}">
+                      <cell id="{4D57EEF3-7FC0-4CF5-B8C0-17FAFA63FC03}">
                         <labels>
                           <label description="Use Dynamics Form for Email: mode" languagecode="1033" />
                         </labels>
@@ -1124,7 +1124,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{4D66BE60-826B-4FE3-B380-6F78BA7AE018}">
+                      <cell id="{B4287F57-46F6-4432-A096-BF9E326B9833}">
                         <labels>
                           <label description="Use Dynamics Form for Task" languagecode="1033" />
                         </labels>
@@ -1132,7 +1132,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{2B7DD785-DC34-4D2A-AAAA-9CD3E2E8D9EF}">
+                      <cell id="{E86D7EDD-AA83-4108-B8F7-BA2CA52E56A3}">
                         <labels>
                           <label description="Use Dynamics Form for Task: mode" languagecode="1033" />
                         </labels>
@@ -1140,7 +1140,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{33BCF3C3-102F-4E6D-BFD9-CD8BDCEA755A}">
+                      <cell id="{B4981231-D9FF-4F2F-A1D1-BB90B8C46B44}">
                         <labels>
                           <label description="Sync Contact Company" languagecode="1033" />
                         </labels>
@@ -1148,7 +1148,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{7A2C8D04-4071-4365-A2A2-C0F7C52DC1A6}">
+                      <cell id="{AFF0172F-894D-4294-89CE-BA6716DE95C8}">
                         <labels>
                           <label description="Sync Contact Company: mode" languagecode="1033" />
                         </labels>
@@ -1156,7 +1156,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{5E2D1514-253C-4952-BCFB-05122F23EBAB}">
+                      <cell id="{04621078-ED05-4459-83A8-DD027E76D0D2}">
                         <labels>
                           <label description="Outlook Sync Interval" languagecode="1033" />
                         </labels>
@@ -1164,7 +1164,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{22A9679A-D19F-4271-AD35-4B2E9B391EF8}">
+                      <cell id="{7C30CECF-BDEE-4E74-98A3-C4A2EB078C8F}">
                         <labels>
                           <label description="Outlook Sync Interval: mode" languagecode="1033" />
                         </labels>
@@ -1172,7 +1172,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{3154A566-40F1-4CFC-A2C2-ED9E242EF36C}">
+                      <cell id="{228004BA-DBE5-4C2B-BB4F-0437FD7571EC}">
                         <labels>
                           <label description="Offline Sync Interval" languagecode="1033" />
                         </labels>
@@ -1180,7 +1180,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{4B4BD7B0-490A-4BA7-B0E2-AEA012B66F64}">
+                      <cell id="{524C68EA-1FC5-4420-A313-B9AA77D72604}">
                         <labels>
                           <label description="Offline Sync Interval: mode" languagecode="1033" />
                         </labels>
@@ -1188,7 +1188,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{F66894EF-7D31-405D-83C3-5744E4D35B99}">
+                      <cell id="{DE64AC2A-5B09-426E-A9D7-284D59810642}">
                         <labels>
                           <label description="Address Book Sync Interval" languagecode="1033" />
                         </labels>
@@ -1196,7 +1196,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{FA73B8A0-DE7C-49F3-9C80-7846E8FA225F}">
+                      <cell id="{75EA1F73-F389-48BD-9EA3-7F728C0E7C13}">
                         <labels>
                           <label description="Address Book Sync Interval: mode" languagecode="1033" />
                         </labels>
@@ -1204,7 +1204,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{591C89A9-59A3-4888-A587-4597A9DB4181}">
+                      <cell id="{E18DA0B8-646E-4114-8FEA-BA136D58E197}">
                         <labels>
                           <label description="Resource Booking Exchange Sync" languagecode="1033" />
                         </labels>
@@ -1212,7 +1212,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{5247F4C4-DC6E-4DE2-9136-E0D30C423E3F}">
+                      <cell id="{0F538A17-8260-48AA-92A9-C6CF8D45419F}">
                         <labels>
                           <label description="Resource Booking Exchange Sync: mode" languagecode="1033" />
                         </labels>

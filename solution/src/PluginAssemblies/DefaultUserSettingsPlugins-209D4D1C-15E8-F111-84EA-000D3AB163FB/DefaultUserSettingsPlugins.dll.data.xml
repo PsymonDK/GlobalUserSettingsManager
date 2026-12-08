@@ -8,6 +8,9 @@
     <PluginType AssemblyQualifiedName="DefaultUserSettings.Plugins.Plugins.ApplyDefaultsApi, DefaultUserSettings.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=968e99a7a2fe1ed3" PluginTypeId="f9c44a22-15e8-f111-84ea-000d3ab163fb" Name="DefaultUserSettings.Plugins.Plugins.ApplyDefaultsApi">
       <FriendlyName>ApplyDefaultsApi</FriendlyName>
     </PluginType>
+    <PluginType AssemblyQualifiedName="DefaultUserSettings.Plugins.Plugins.GetSettingCatalogsApi, DefaultUserSettings.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=968e99a7a2fe1ed3" PluginTypeId="eab175b8-4bf2-f111-a5ed-000d3ab163fb" Name="DefaultUserSettings.Plugins.Plugins.GetSettingCatalogsApi">
+      <FriendlyName>GetSettingCatalogsApi</FriendlyName>
+    </PluginType>
     <PluginType AssemblyQualifiedName="DefaultUserSettings.Plugins.Plugins.HeartbeatPlugin, DefaultUserSettings.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=968e99a7a2fe1ed3" PluginTypeId="f8c44a22-15e8-f111-84ea-000d3ab163fb" Name="DefaultUserSettings.Plugins.Plugins.HeartbeatPlugin">
       <FriendlyName>HeartbeatPlugin</FriendlyName>
     </PluginType>

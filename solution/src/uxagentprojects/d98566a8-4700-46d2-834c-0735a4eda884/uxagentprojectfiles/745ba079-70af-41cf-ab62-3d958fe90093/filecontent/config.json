@@ -1,1 +1,1 @@
-{"dataSources":["jhrb_settingslog"],"model":"hand-written"}
+{"dataSources":["jhrb_settingslog"],"model":"hand-written","actionBindings":[{"name":"jhrb_GetSettingCatalogs","isFunction":false,"displayName":"Get setting value lists","parameterKinds":{}}]}
