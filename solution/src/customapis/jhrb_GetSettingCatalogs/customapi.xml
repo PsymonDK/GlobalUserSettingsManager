@@ -1,0 +1,19 @@
+<customapi uniquename="jhrb_GetSettingCatalogs">
+  <allowedcustomprocessingsteptype>0</allowedcustomprocessingsteptype>
+  <bindingtype>0</bindingtype>
+  <description default="Value lists for the admin UIs: time zones, locales, enabled languages, currencies, dashboards, solutions.">
+    <label description="Value lists for the admin UIs: time zones, locales, enabled languages, currencies, dashboards, solutions." languagecode="1033" />
+  </description>
+  <displayname default="Get User Setting Catalogs">
+    <label description="Get User Setting Catalogs" languagecode="1033" />
+  </displayname>
+  <executeprivilegename>prvReadjhrb_SettingsProfile</executeprivilegename>
+  <iscustomizable>1</iscustomizable>
+  <isfunction>0</isfunction>
+  <isprivate>0</isprivate>
+  <name>jhrb_GetSettingCatalogs</name>
+  <plugintypeid>
+    <plugintypeexportkey>eab175b8-4bf2-f111-a5ed-000d3ab163fb</plugintypeexportkey>
+  </plugintypeid>
+  <workflowsdkstepenabled>0</workflowsdkstepenabled>
+</customapi>

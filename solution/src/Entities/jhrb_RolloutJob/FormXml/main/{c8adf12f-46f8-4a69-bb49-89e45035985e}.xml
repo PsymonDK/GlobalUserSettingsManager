@@ -7,20 +7,20 @@
     <FormActivationState>1</FormActivationState>
     <form>
       <tabs>
-        <tab name="tab_general" id="{85A0737F-C80A-4042-9A5B-01534B390CFD}" expanded="true" showlabel="true">
+        <tab name="tab_general" id="{70677755-7FA0-403F-A51D-EFC33C7C4DD6}" expanded="true" showlabel="true">
           <labels>
             <label description="General" languagecode="1033" />
           </labels>
           <columns>
             <column width="100%">
               <sections>
-                <section name="sec_job" showlabel="true" showbar="false" id="{A529F158-92F3-4218-9F39-DE9AF38D43AF}" columns="1">
+                <section name="sec_job" showlabel="true" showbar="false" id="{1CA1FB12-E186-4278-8748-6F7713D235EF}" columns="1">
                   <labels>
                     <label description="Job" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{041D6BFD-6732-4814-A090-4DA5AE668A7B}">
+                      <cell id="{3F43F548-14F6-4621-8494-448FA23DEE3C}">
                         <labels>
                           <label description="Name" languagecode="1033" />
                         </labels>
@@ -28,7 +28,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{8DF26446-3D53-4598-A7E4-747464EDB8E4}">
+                      <cell id="{B49AE53B-BF44-47FA-B420-0892962CFC70}">
                         <labels>
                           <label description="Status" languagecode="1033" />
                         </labels>
@@ -36,7 +36,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{0659BC56-B6D6-4017-9E63-EB3C0E917313}">
+                      <cell id="{770A5505-8223-42A4-9DBB-E43DCACC2723}">
                         <labels>
                           <label description="Reason" languagecode="1033" />
                         </labels>
@@ -44,7 +44,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{0CC6FC6A-F4D1-41BF-A0DC-A33AD0A8BE1E}">
+                      <cell id="{3EA488E9-8843-4381-9890-873425BBE923}">
                         <labels>
                           <label description="Scope" languagecode="1033" />
                         </labels>
@@ -52,7 +52,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{6D3836D5-2E4F-4F12-8CE0-9B558D882D25}">
+                      <cell id="{07C0A740-0AE9-4584-9739-135E53F40DFD}">
                         <labels>
                           <label description="Apply Mode" languagecode="1033" />
                         </labels>
@@ -60,7 +60,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{4153F998-EBAE-46AB-9324-8C12FD6DC8A5}">
+                      <cell id="{BF9BF1E8-2A50-4B2D-B245-063D91672FCF}">
                         <labels>
                           <label description="User" languagecode="1033" />
                         </labels>
@@ -68,7 +68,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{6F8D944B-E0D4-4B8B-8FD3-FDE89656C8D4}">
+                      <cell id="{893BAEE4-E514-48AB-918B-D81BC31341E5}">
                         <labels>
                           <label description="Setting Filter" languagecode="1033" />
                         </labels>
@@ -76,7 +76,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{427553C7-C129-4770-9EAC-E73ED9D0AE64}">
+                      <cell id="{2DCBD71D-7F5D-4121-9909-B877AF082915}">
                         <labels>
                           <label description="Profile" languagecode="1033" />
                         </labels>
@@ -84,7 +84,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{1C41FE02-650C-48D0-9848-53ECBFD719E7}">
+                      <cell id="{4FBE90A5-91D6-4409-A351-D82F4C44231E}">
                         <labels>
                           <label description="Dry Run" languagecode="1033" />
                         </labels>
@@ -92,7 +92,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{D2687994-072D-4653-B40D-DF9AE79C682C}">
+                      <cell id="{F5E4BF69-0B9D-406E-B43B-60C0226F886F}">
                         <labels>
                           <label description="Ignore Pilot (dry run)" languagecode="1033" />
                         </labels>
@@ -100,7 +100,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{334B0750-0F34-40C3-ACA0-C691934B107B}">
+                      <cell id="{D6F3A54C-1B00-40F9-A126-658CB9AF2190}">
                         <labels>
                           <label description="Batch Size" languagecode="1033" />
                         </labels>
@@ -108,7 +108,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{179CDB04-EF29-4794-BAA0-21DB679E9152}">
+                      <cell id="{3E61902F-67EB-4D57-8515-7062D0DCD540}">
                         <labels>
                           <label description="Cursor" languagecode="1033" />
                         </labels>
@@ -117,13 +117,13 @@
                     </row>
                   </rows>
                 </section>
-                <section name="sec_progress" showlabel="true" showbar="false" id="{CD9E7119-695D-43E0-9AF2-34D9A9240374}" columns="1">
+                <section name="sec_progress" showlabel="true" showbar="false" id="{F0A8907E-BA56-40D8-8EEB-9D53B9039682}" columns="1">
                   <labels>
                     <label description="Progress" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{EE98D2FF-36A8-4140-9043-B8E96D830200}">
+                      <cell id="{1B68F3B9-A4C3-4C48-8E8B-05BFF60E47B9}">
                         <labels>
                           <label description="Processed" languagecode="1033" />
                         </labels>
@@ -131,7 +131,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{F40C992C-62A9-476F-A3D6-CEC6888D3E1E}">
+                      <cell id="{D13A1489-8ED5-435E-BD44-F6C44655496E}">
                         <labels>
                           <label description="Updated" languagecode="1033" />
                         </labels>
@@ -139,7 +139,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{C811806A-C6E2-474A-92A7-3E538BD51849}">
+                      <cell id="{3F979C60-73E0-44B0-BDEA-2108B0A8885E}">
                         <labels>
                           <label description="Unchanged" languagecode="1033" />
                         </labels>
@@ -147,7 +147,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{5E8DAD81-A6CF-4261-8A4C-74E45C636ED0}">
+                      <cell id="{78058102-AAAE-45D6-AC43-16123C07A345}">
                         <labels>
                           <label description="Failed" languagecode="1033" />
                         </labels>
@@ -155,7 +155,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{D2DE7CB9-C07B-460B-8C2E-1493DC403C9F}">
+                      <cell id="{241357A1-DE87-44AE-86AF-E1E2C1168F51}">
                         <labels>
                           <label description="Chunks" languagecode="1033" />
                         </labels>
@@ -163,7 +163,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{0CCFF86F-2FE2-49D8-BEFE-E433B8168AA2}">
+                      <cell id="{74B24105-1BBC-4A61-8A33-1212382E981A}">
                         <labels>
                           <label description="Continue" languagecode="1033" />
                         </labels>
@@ -171,7 +171,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{DBB4DF8E-3A49-4746-BBD8-721919BDD0EB}">
+                      <cell id="{45AE194D-1660-491B-8929-8F18109A1BD0}">
                         <labels>
                           <label description="Started On" languagecode="1033" />
                         </labels>
@@ -179,7 +179,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{08FFDE14-08AB-4D59-A8C0-F72048701857}">
+                      <cell id="{74F56B77-955E-45E6-A984-CC633F8CA859}">
                         <labels>
                           <label description="Completed On" languagecode="1033" />
                         </labels>
@@ -187,7 +187,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{E87A46BD-B28F-48BD-88B6-3E974C4F98E6}">
+                      <cell id="{AA8357A4-2534-4D6D-9041-8E977CB0DD7B}">
                         <labels>
                           <label description="Error" languagecode="1033" />
                         </labels>

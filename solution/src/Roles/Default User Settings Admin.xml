@@ -10,12 +10,16 @@
     <RolePrivilege name="prvAppendjhrb_SettingsLog" level="Global" />
     <RolePrivilege name="prvAppendjhrb_SettingsProfile" level="Global" />
     <RolePrivilege name="prvAppendjhrb_UserState" level="Global" />
+    <RolePrivilege name="prvAppendToBusinessUnit" level="Global" />
     <RolePrivilege name="prvAppendTojhrb_Heartbeat" level="Global" />
     <RolePrivilege name="prvAppendTojhrb_ProfileScope" level="Global" />
     <RolePrivilege name="prvAppendTojhrb_RolloutJob" level="Global" />
     <RolePrivilege name="prvAppendTojhrb_SettingsLog" level="Global" />
     <RolePrivilege name="prvAppendTojhrb_SettingsProfile" level="Global" />
     <RolePrivilege name="prvAppendTojhrb_UserState" level="Global" />
+    <RolePrivilege name="prvAppendToTeam" level="Global" />
+    <RolePrivilege name="prvAppendToTransactionCurrency" level="Global" />
+    <RolePrivilege name="prvAppendToUser" level="Global" />
     <RolePrivilege name="prvAssignjhrb_SettingsLog" level="Global" />
     <RolePrivilege name="prvCreatejhrb_Heartbeat" level="Global" />
     <RolePrivilege name="prvCreatejhrb_ProfileScope" level="Global" />

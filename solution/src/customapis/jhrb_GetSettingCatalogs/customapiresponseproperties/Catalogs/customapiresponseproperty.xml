@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="Catalogs">
+  <description default="JSON object of lists.">
+    <label description="JSON object of lists." languagecode="1033" />
+  </description>
+  <displayname default="Catalogs">
+    <label description="Catalogs" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>Catalogs</name>
+  <type>10</type>
+</customapiresponseproperty>

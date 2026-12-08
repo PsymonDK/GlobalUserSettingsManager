@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <CanvasApp xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <Name>jhrb_defaultusersettings_3f0b2</Name>
-  <AppVersion>2026-11-26T08:45:59Z</AppVersion>
+  <AppVersion>2026-12-07T15:00:00Z</AppVersion>
   <Status>Ready</Status>
   <CreatedByClientVersion>0.0.0.0</CreatedByClientVersion>
   <MinClientVersion>0.0.0.0</MinClientVersion>
@@ -15,7 +15,7 @@
   <Publisher xsi:nil="true"></Publisher>
   <AuthorizationReferences>[]</AuthorizationReferences>
   <ConnectionReferences>{}</ConnectionReferences>
-  <DatabaseReferences>{"default.cds":{"databaseDetails":{"referenceType":"NotSpecified","environmentName":"default.cds","overrideValues":{"status":"NotSpecified","environmentVariableName":""}},"dataSources":{"settingsprofiles":{"entitySetName":"jhrb_settingsprofiles","logicalName":"jhrb_settingsprofile"},"profilescopes":{"entitySetName":"jhrb_profilescopes","logicalName":"jhrb_profilescope"},"rolloutjobs":{"entitySetName":"jhrb_rolloutjobs","logicalName":"jhrb_rolloutjob"},"settingslogs":{"entitySetName":"jhrb_settingslogs","logicalName":"jhrb_settingslog"},"users":{"entitySetName":"systemusers","logicalName":"systemuser"},"teams":{"entitySetName":"teams","logicalName":"team"},"businessunits":{"entitySetName":"businessunits","logicalName":"businessunit"},"usersettings":{"entitySetName":"usersettingscollection","logicalName":"usersettings"},"environment_39a902ba":{"entitySetName":"Environment","logicalName":"environment_39a902ba"}}}}</DatabaseReferences>
+  <DatabaseReferences>{"default.cds":{"databaseDetails":{"referenceType":"Environmental","environmentName":"default.cds","overrideValues":{"status":"NotSpecified","environmentVariableName":""}},"dataSources":{"settingsprofiles":{"entitySetName":"jhrb_settingsprofiles","logicalName":"jhrb_settingsprofile"},"profilescopes":{"entitySetName":"jhrb_profilescopes","logicalName":"jhrb_profilescope"},"rolloutjobs":{"entitySetName":"jhrb_rolloutjobs","logicalName":"jhrb_rolloutjob"},"settingslogs":{"entitySetName":"jhrb_settingslogs","logicalName":"jhrb_settingslog"},"users":{"entitySetName":"systemusers","logicalName":"systemuser"},"teams":{"entitySetName":"teams","logicalName":"team"},"businessunits":{"entitySetName":"businessunits","logicalName":"businessunit"},"usersettings":{"entitySetName":"usersettingscollection","logicalName":"usersettings"},"environment_39a902ba":{"entitySetName":"Environment","logicalName":"environment_39a902ba"}}}}</DatabaseReferences>
   <AppComponents>[]</AppComponents>
   <AppComponentDependencies>[]</AppComponentDependencies>
   <CanConsumeAppPass>1</CanConsumeAppPass>
@@ -29,7 +29,7 @@
   <CodeAppPackageUris>
     <CodeAppPackageUri>/CanvasApps/jhrb_defaultusersettings_3f0b2_CodeAppPackages/index.html_ContentType_text/html</CodeAppPackageUri>
     <CodeAppPackageUri>/CanvasApps/jhrb_defaultusersettings_3f0b2_CodeAppPackages/.pa/power.config.json_ContentType_application/json</CodeAppPackageUri>
+    <CodeAppPackageUri>/CanvasApps/jhrb_defaultusersettings_3f0b2_CodeAppPackages/assets/index-BhUF4t9q.js_ContentType_application/javascript</CodeAppPackageUri>
     <CodeAppPackageUri>/CanvasApps/jhrb_defaultusersettings_3f0b2_CodeAppPackages/assets/index-BhdjJQWt.css_ContentType_text/css</CodeAppPackageUri>
-    <CodeAppPackageUri>/CanvasApps/jhrb_defaultusersettings_3f0b2_CodeAppPackages/assets/index-CIL35FW-.js_ContentType_application/javascript</CodeAppPackageUri>
   </CodeAppPackageUris>
 </CanvasApp>

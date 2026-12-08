@@ -35,21 +35,6 @@
           </Titles>
         </SubArea>
       </Group>
-      <Group Id="grp_config">
-        <Titles>
-          <Title LCID="1033" Title="Configuration" />
-        </Titles>
-        <SubArea Id="sub_profiles" Entity="jhrb_settingsprofile" />
-        <SubArea Id="sub_scopes" Entity="jhrb_profilescope" />
-      </Group>
-      <Group Id="grp_ops">
-        <Titles>
-          <Title LCID="1033" Title="Operations" />
-        </Titles>
-        <SubArea Id="sub_jobs" Entity="jhrb_rolloutjob" />
-        <SubArea Id="sub_log" Entity="jhrb_settingslog" />
-        <SubArea Id="sub_state" Entity="jhrb_userstate" />
-      </Group>
     </Area>
   </SiteMap>
   <LocalizedNames>
