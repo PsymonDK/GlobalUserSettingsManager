@@ -9,7 +9,9 @@ import { loadUserEffective, type UserEffective } from '../shared/effective';
 import { applyDefaults, loadCurrentValues, loadLog, type LogEntry } from '../shared/operations';
 import { findUserProfile, loadProfiles, type ProfileSummary } from '../shared/profiles';
 import { errorText, formatDate, isGuid } from '../shared/dv';
-import { LOG_SOURCE_NAMES, LogSource, settingLabel } from '../shared/settings';
+import { LOG_SOURCE_NAMES, LogSource, settingLabel, settingByAttribute } from '../shared/settings';
+import { formatValue, logChangeText } from '../shared/values';
+import { useCatalogs } from '../shared/catalogs';
 import { PageRoot, Card, Loading, NoticeBar, Status, ModeLabel, Empty, shared, forget, type Notice } from '../shared/ui';
 
 interface UserData { user: User; effective: UserEffective; profiles: ProfileSummary[]; log: LogEntry[] }
@@ -27,6 +29,7 @@ function UserView({ userId }: { userId: string }) {
   const [data, setData] = React.useState<UserData>();
   const [notice, setNotice] = React.useState<Notice>();
   const [busy, setBusy] = React.useState(false);
+  const catalogs = useCatalogs();
   const showError = (t: string) => setNotice({ intent: 'error', text: t });
 
   const load = React.useCallback(async (fresh?: boolean) => {
@@ -122,10 +125,10 @@ function UserView({ userId }: { userId: string }) {
                       return (
                         <tr key={r.def.attribute} className={r.differs && r.effective.mode === 'Locked' ? 'changed' : undefined}>
                           <td className="primary">{r.def.label}</td>
-                          <td>{r.effectiveText}</td>
+                          <td>{formatValue(r.def, r.target, catalogs) || '(empty)'}</td>
                           <td><ModeLabel mode={r.effective.mode} /></td>
                           <td>{source ? <Link onClick={() => openProfile(source, showError)}>{r.effective.source}</Link> : r.effective.source}</td>
-                          <td>{r.currentText}</td>
+                          <td>{r.current === undefined ? '' : formatValue(r.def, r.current, catalogs) || '(empty)'}</td>
                           <td>{!r.differs ? <Status tone="success">Matches</Status>
                             : r.effective.mode === 'Locked' ? <Status tone="warning">Differs</Status>
                             : <span className="muted">Differs (user's own choice?)</span>}</td>
@@ -146,7 +149,7 @@ function UserView({ userId }: { userId: string }) {
                   <tr key={l.id}>
                     <td style={{ width: 150 }} className="muted">{formatDate(l.createdOn)}</td>
                     <td style={{ width: 100 }}>{LOG_SOURCE_NAMES[l.source ?? 0] ?? ''}</td>
-                    <td>{settingLabel(l.setting)}: {l.source === LogSource.Reverted ? `${l.attempted ?? ''} reverted to ${l.applied ?? ''}` : `${l.oldValue ?? '(empty)'} → ${l.applied ?? ''}`}</td>
+                    <td>{settingLabel(l.setting)}: {logChangeText(settingByAttribute(l.setting), l.source === LogSource.Reverted, l, catalogs)}</td>
                   </tr>
                 ))}
               </tbody></table>

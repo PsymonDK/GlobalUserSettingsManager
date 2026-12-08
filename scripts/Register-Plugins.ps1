@@ -104,6 +104,7 @@ $apply = Get-Type "$ns.ApplyDefaultsApi"
 $rec   = Get-Type "$ns.ReconcileSettingsApi"
 $res   = Get-Type "$ns.ResolveEffectiveSettingsApi"
 $load  = Get-Type "$ns.LoadCurrentSettingsApi"
+$cat   = Get-Type "$ns.GetSettingCatalogsApi"
 
 # Stage 10 = PreValidation, 20 = PreOperation, 40 = PostOperation. Mode 0 = sync, 1 = async.
 Step 'DUS: Enforce locks (usersettings Update, Pre)' $lock 'Update' 'usersettings' 20 0 $filtering
@@ -145,4 +146,6 @@ Ensure-CustomApi 'jhrb_LoadCurrentSettings' 'Load Current User Settings' "Copy a
   @{ name = 'OverwriteManaged'; type = 0; desc = 'Also replace values of settings on Default or Locked.' }) @(
   @{ name = 'ProfileId'; type = 12; desc = 'Profile that was filled.' }, @{ name = 'Loaded'; type = 7; desc = 'Value columns written.' },
   @{ name = 'KeptManaged'; type = 7; desc = 'Managed settings left unchanged.' })
+Ensure-CustomApi 'jhrb_GetSettingCatalogs' 'Get User Setting Catalogs' 'Value lists for the admin UIs: time zones, locales, enabled languages, currencies, dashboards, solutions.' $cat 'prvReadjhrb_SettingsProfile' @() @(
+  @{ name = 'Catalogs'; type = 10; desc = 'JSON object of lists.' })
 "done"

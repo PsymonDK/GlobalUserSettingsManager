@@ -10,7 +10,8 @@ Everything runs as C# plugins and Custom APIs, with no Power Automate.
 - Design: [docs/build-plan.md](docs/build-plan.md). Sections 11 and 12 hold the current decisions.
 - Decision log: [docs/decisions.md](docs/decisions.md).
 - Phase 0 evidence: [docs/spike-findings.md](docs/spike-findings.md).
-- Test results: [Phase 1](docs/test-results-phase1.md), [Phases 2-4](docs/test-results-phase2-4.md).
+- Test results: [Phase 1](docs/test-results-phase1.md), [Phases 2-4](docs/test-results-phase2-4.md), [Load current values](docs/test-results-load-current.md), [code app](docs/test-results-code-app.md), [generative pages](docs/test-results-genpages.md), [admin role](docs/test-results-roles.md).
+- Screenshots: [Admin pages](#admin-pages-generative-pages).
 
 ## Status
 
@@ -50,15 +51,15 @@ Per setting, a row has a **value** column (`jhrb_<attribute>`) and a **mode** co
 A synchronous PreOperation plugin on `usersettings` Update is filtered to the managed attributes.
 - **A user changes their own settings:** locked values are silently reverted and a `Revert` log row is written. Personal Options shows no error.
 - **Someone else changes a user's settings** (an admin through the API or XrmToolBox): the change is kept and **captured into that user's override profile**, so later rollouts don't undo it. A `Manual` log row is written.
-- **Rollout writes:** these are tagged and ignored.
+- **Rollout writes:** ignored. A write counts as a rollout write only when it runs inside a rollout job or `jhrb_ApplyDefaults` (the platform-built parent context says so). A request tag is not trusted, because any caller can set it.
 
 ### Rollout
 
-Changes are applied by `jhrb_rolloutjob` rows. An async plugin processes users in chunks of about 90 seconds and continues itself until it's done, writing **only the attributes that differ**. Each write produces a log row with the old and new value.
+Changes are applied by `jhrb_rolloutjob` rows. An async plugin processes users in chunks of about 90 seconds (it checks the time before each user) and continues itself until it's done, writing **only the attributes that differ**. Each write produces a log row with the old and new value.
 
 | Trigger | Job |
 |---|---|
-| A value or mode changes on a profile | all users, **Full**, only the changed settings |
+| A value or mode changes on a profile | all users, **Full**, only the changed settings. Saved together with a structural change, both jobs are queued |
 | A profile is activated, deactivated, reprioritized, created or deleted; a scope changes; the pilot team changes | all users, **Auto** |
 | A team member is added or removed (Associate/Disassociate); a user's BU changes | that user, **Auto** |
 | A new user | that user, **Auto**. Waits up to 60 s for `usersettings`, which can appear seconds after the user |
@@ -84,13 +85,14 @@ Prerequisites:
 
 ```powershell
 $env:DUS_ORG_URL = 'https://<org>.crm.dynamics.com'
-pwsh scripts/Build-Schema.ps1                    # settings.json + SettingsRegistry.g.cs from schema/managed-settings.csv
+pwsh scripts/Build-Schema.ps1                    # settings.json + SettingsRegistry.g.cs from schema/managed-settings.json
 dotnet build src/DefaultUserSettings.Plugins -c Release
 dotnet test  src/DefaultUserSettings.Plugins.Tests
 pwsh scripts/Deploy-Schema.ps1                   # solution DefaultUserSettings: tables, columns, choices
-pwsh scripts/Register-Plugins.ps1                # assembly, 18 steps, 4 Custom APIs
+pwsh scripts/Register-Plugins.ps1                # assembly, 18 steps, 5 Custom APIs
 pwsh scripts/Deploy-Security.ps1                 # roles: Default User Settings Admin / Reader
 pwsh scripts/Deploy-App.ps1                      # model-driven app "Default User Settings", form command web resource
+pwsh scripts/Deploy-GenPages.ps1                 # admin pages in the app (needs Node 22+; see Admin pages)
 pwsh scripts/Seed-GlobalProfile.ps1 -PilotMembers <your systemuserid>   # Global row + pilot team
 pwsh scripts/Setup-Heartbeat.ps1                 # daily reconcile + 90-day log retention (bulk delete jobs)
 pwsh scripts/Export-Solution.ps1                 # unmanaged + managed zips, unpacked source in solution/src
@@ -100,16 +102,16 @@ To install into another environment, import the managed solution, then run `Seed
 
 ## Use
 
-1. Open the **Default User Settings** app, then **Settings Profiles** > **Global**. For each setting to manage, set a value and a mode.
+1. Open the **Default User Settings** app, then **Profiles** > **Global**. For each setting to manage, pick a value and a mode, then **Save**. Saving rolls the changed settings out.
 2. For different defaults per audience:
-   - Create a **Group** profile with a unique priority.
-   - Add scopes (teams, business units).
+   - **New group profile**, with a unique priority.
+   - Under **Applies to**, add teams or business units.
    - Set only the settings that should differ from Global.
-3. **Per-user exceptions:** create a **User** profile for that user, then use **Load current values** (form command bar, under the overflow menu) to copy the user's current settings into the profile. Then set Default or Locked on the settings to keep. Alternatively, edit the user's settings directly (for example with XrmToolBox User Settings Utility), and the change is captured.
-   - **Load current values** only fills settings on Inherit and never changes a mode, so it rolls nothing out by itself.
+3. **Per-user exceptions:** on **Users**, find the user and choose **Edit override**. That creates the user's override profile with their current values. Then set Default or Locked on the settings to keep. Alternatively, edit the user's settings directly (for example with XrmToolBox User Settings Utility), and the change is captured.
+   - **Load current values** (profile editor) only fills settings on Inherit and never changes a mode, so it rolls nothing out by itself.
    - On a Global or Group profile it copies **your own** current settings, which is a quick way to start from a template user.
-4. Watch **Rollout Jobs** and **Settings Logs**.
-5. When ready, remove the pilot team from the Global row to go live for everyone.
+4. Watch **Rollouts** and the **Activity log**.
+5. When ready, choose **Go live** on Profiles (or remove the pilot team on the Global profile's Details) to apply to everyone.
 
 ### Custom APIs
 
@@ -119,12 +121,25 @@ To install into another environment, import the managed solution, then run `Seed
 | `jhrb_ReconcileSettings` | none | `JobId` |
 | `jhrb_ResolveEffectiveSettings` | `UserId` (default: the caller) | `Settings` (JSON: value, mode, winning profile), `Layers`, `InScope` |
 | `jhrb_LoadCurrentSettings` | `ProfileId`, or `UserId` (that user's User profile, created if missing); `SourceUserId` (default: the profile's user, else the caller); `OverwriteManaged` (also replace values on Default / Locked) | `ProfileId`, `Loaded`, `KeptManaged` |
+| `jhrb_GetSettingCatalogs` | none | `Catalogs` (JSON: time zones, locales, enabled languages, active currencies, system dashboards, unmanaged solutions): the value lists the admin UIs show |
 
 The rollout APIs need `prvCreatejhrb_RolloutJob` and `jhrb_LoadCurrentSettings` needs `prvWritejhrb_SettingsProfile`; both come with the Admin role.
 
 ## Admin pages (generative pages)
 
-The model-driven app has a **Settings manager** group with four generative pages, which run inside the app with its look and theme: **Profiles** (overview and profile editor), **Users**, **Rollouts** and **Activity log**. The screens are the same as in the code app below. They use the signed-in admin's own permissions.
+The model-driven app has a **Settings manager** group with four generative pages, which run inside the app with its look and theme: **Profiles** (overview and profile editor), **Users**, **Rollouts** and **Activity log**. The screens are the same as in the code app below. They use the signed-in admin's own permissions. In the screenshots, the user name and business unit are placeholders.
+
+**Profiles:** every layer in precedence order, with what each manages and the latest rollouts.
+
+![Profiles page: the user override, group and Global profiles, headline numbers and recent rollouts](docs/images/profiles.jpg)
+
+**Profile editor:** settings by group, each with a value picked by name and an Inherit / Default / Locked mode. The Formats group shows what users will see. Here, two unsaved changes on Global: Calendar Type Gregorian as a default, and the date format `dd-MM-yyyy` locked.
+
+![Profile editor on Global, Formats group, with a dropdown value, a date pattern and its sample, and the "Users see" preview line](docs/images/profile-editor.jpg)
+
+**Users:** the layers that apply to one user, the effective value and source of each managed setting, what the user has now, and their recent changes.
+
+![Users page for one user: layers User, EMEA and Global, one locked setting from Global, recent rollout changes](docs/images/user.jpg)
 
 Source: `src/GenPages`. A generative page is a single `.tsx` file, so `build.mjs` bundles each page in `pages/` with the modules it uses from `shared/` into `dist/<page>.tsx`, and inlines `schema/settings.json` (the pages never list settings themselves). `pages.json` gives each page its name, sitemap title and tables, and `custom-apis.json` lists the Custom APIs with their parameter types.
 
@@ -133,7 +148,7 @@ cd src/GenPages; npm ci; npm run check; cd ../..   # type-check, bundle, type-ch
 pwsh scripts/Deploy-GenPages.ps1   # uploads the pages (pac model genpage upload), adds them to the solution, then runs Deploy-App.ps1
 ```
 
-Pages find each other by name at runtime, so page ids are not stored anywhere. Deploy-App.ps1 puts the pages in the sitemap when they exist. Custom APIs are called through `dataApi.executeAction`; when the page runtime has not enabled bindings (`not_bound`, seen in the dev environment), they fall back to `Xrm.WebApi.online.execute` with the same parameters.
+Pages find each other by name at runtime, so page ids are not stored anywhere. Deploy-App.ps1 puts the pages in the sitemap when they exist, and then leaves the table lists (profiles, scopes, rollout jobs, logs, user states) out of the navigation (decision 42). Custom APIs are called through `dataApi.executeAction`; when the page runtime has not enabled bindings (`not_bound`, seen in the dev environment), they fall back to `Xrm.WebApi.online.execute` with the same parameters.
 
 ## Admin app (code app)
 
@@ -142,10 +157,10 @@ Pages find each other by name at runtime, so page ids are not stored anywhere. D
 | Screen | What it does |
 |---|---|
 | Profiles | Layers in precedence order, pilot-mode banner with "Go live", headline numbers, recent rollouts, most reverted settings. New group profile, Roll out now (with dry run), Reconcile |
-| Profile editor | Settings by group with an Inherit / Default / Locked switch per setting and what users get without this profile. Applies to (teams, business units), Details (name, priority, active, pilot team), History. Save, Load current values, Preview rollout, Deactivate, Delete |
+| Profile editor | Settings by group with an Inherit / Default / Locked switch per setting and what users get without this profile. Coded values are picked by name (time zone, language, currency, dashboard, calendar view, number formats, ...), sync intervals in minutes or hours, and the Formats group shows a sample line of what users will see. Applies to (teams, business units), Details (name, priority, active, pilot team), History. Save, Load current values, Preview rollout, Deactivate, Delete |
 | Users | Find a user: layers that apply, effective value, mode and source per setting, the user's current value and whether it differs. Edit override (created with the user's current values), Apply now |
 | Rollouts | Jobs with progress, polling every 10 s while one runs; job details; Cancel job |
-| Activity log | Rollout writes, reverts and captured admin edits, filtered by source |
+| Activity log | Rollout writes, reverts and captured admin edits, filtered by source. Values are shown by name, not code |
 
 The managed settings list comes from `schema/settings.json`; the app never lists settings itself.
 
@@ -165,7 +180,7 @@ The first push creates the app, and its schema name takes the prefix of the solu
 
 ## Adding a setting
 
-1. Add one line to `schema/managed-settings.csv`.
+1. Add an entry to `schema/managed-settings.json`: `attribute`, `label` and `group`. Optional, for the UIs only: `options` (a dropdown, e.g. `[{ "value": 0, "label": "Day" }]`; with `"freeform": true` other values may be typed), `editor` (`timezone`, `locale`, `language`, `currency`, `dashboard`, `solution`, `time`, `duration` with `unit` `min` or `h`, `pattern:date`, `pattern:time`) and `help` (one sentence). `Build-Schema.ps1` stops on an unknown field or editor, an editor that does not fit the column type, a duplicate, options on a choice column, or an option value outside the column's range. The plugins do not check option values.
 2. Run `Build-Schema.ps1`, `Deploy-Schema.ps1`, then `Deploy-App.ps1`.
 3. Rebuild the plugins and run `Register-Plugins.ps1`, which also updates the step's filtering attributes.
 
@@ -187,7 +202,7 @@ The first push creates the app, and its schema name takes the prefix of the solu
 
 ## Contributing
 
-- Open a pull request against `main`. CI ([build.yml](.github/workflows/build.yml)) checks that the generated registry matches `schema/managed-settings.csv`, builds the plugin and runs the unit tests.
+- Open a pull request against `main`. CI ([build.yml](.github/workflows/build.yml)) checks that the generated registry matches `schema/managed-settings.json`, builds the plugin and runs the unit tests.
 - Every pull request needs a review from a code owner ([CODEOWNERS](.github/CODEOWNERS)).
 - The strong-name key (`DefaultUserSettings.Plugins.snk`) is committed on purpose. Strong naming gives the plugin assembly a stable identity, which Dataverse needs to treat a new build as an update. It is not a security boundary. Do not replace it.
 - Branch protection for `main` is defined in [.github/rulesets/main.json](.github/rulesets/main.json): no force pushes or deletion, pull request with one code-owner approval, CI `build` must pass, and repository admins may merge their own pull requests. Apply it with:

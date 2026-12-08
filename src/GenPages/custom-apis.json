@@ -14,5 +14,9 @@
   "jhrb_LoadCurrentSettings": {
     "displayName": "Load current settings into a profile",
     "parameterKinds": { "ProfileId": "Guid", "UserId": "Guid", "SourceUserId": "Guid", "OverwriteManaged": "Boolean" }
+  },
+  "jhrb_GetSettingCatalogs": {
+    "displayName": "Get setting value lists",
+    "parameterKinds": {}
   }
 }

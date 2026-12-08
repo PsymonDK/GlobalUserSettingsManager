@@ -1,0 +1,487 @@
+[
+  {
+    "attribute": "timezonecode",
+    "label": "Time Zone",
+    "group": "Regional",
+    "editor": "timezone"
+  },
+  {
+    "attribute": "localeid",
+    "label": "Locale (Format)",
+    "group": "Regional",
+    "editor": "locale",
+    "help": "Formats dates, times, numbers and currency. Set the format settings in Formats to match."
+  },
+  {
+    "attribute": "uilanguageid",
+    "label": "User Interface Language",
+    "group": "Regional",
+    "editor": "language",
+    "help": "Only languages enabled in the environment can be chosen."
+  },
+  {
+    "attribute": "helplanguageid",
+    "label": "Help Language",
+    "group": "Regional",
+    "editor": "language",
+    "help": "Only languages enabled in the environment can be chosen."
+  },
+  {
+    "attribute": "defaultcountrycode",
+    "label": "Default Country Code",
+    "group": "Regional",
+    "help": "Calling code put in front of phone numbers without one, for example +45."
+  },
+  {
+    "attribute": "isdefaultcountrycodecheckenabled",
+    "label": "Enable Default Country Code",
+    "group": "Regional",
+    "help": "Add the default country code to phone numbers that have none."
+  },
+  {
+    "attribute": "calendartype",
+    "label": "Calendar Type",
+    "group": "Formats",
+    "freeform": true,
+    "options": [
+      { "value": 0, "label": "Gregorian" }
+    ],
+    "help": "Only 0 (Gregorian) has been checked; other calendars use other codes."
+  },
+  {
+    "attribute": "dateformatcode",
+    "label": "Date Format Code",
+    "group": "Formats",
+    "help": "Bookkeeping for the Personal Options dialog, not the format itself. Set Date Format instead, or set both from a user with Load current values."
+  },
+  {
+    "attribute": "dateformatstring",
+    "label": "Date Format",
+    "group": "Formats",
+    "editor": "pattern:date",
+    "freeform": true,
+    "options": [
+      { "value": "M/d/yyyy", "label": "M/d/yyyy" },
+      { "value": "MM/dd/yyyy", "label": "MM/dd/yyyy" },
+      { "value": "d/M/yyyy", "label": "d/M/yyyy" },
+      { "value": "dd/MM/yyyy", "label": "dd/MM/yyyy" },
+      { "value": "yyyy/MM/dd", "label": "yyyy/MM/dd" },
+      { "value": "d/M/yy", "label": "d/M/yy" }
+    ],
+    "help": "/ stands for the date separator."
+  },
+  {
+    "attribute": "longdateformatcode",
+    "label": "Long Date Format Code",
+    "group": "Formats",
+    "help": "Bookkeeping for the Personal Options dialog. Leave on Inherit, or set it from a user with Load current values."
+  },
+  {
+    "attribute": "dateseparator",
+    "label": "Date Separator",
+    "group": "Formats",
+    "freeform": true,
+    "options": [
+      { "value": "/", "label": "Slash (/)" },
+      { "value": "-", "label": "Hyphen (-)" },
+      { "value": ".", "label": "Period (.)" }
+    ]
+  },
+  {
+    "attribute": "timeformatcode",
+    "label": "Time Format Code",
+    "group": "Formats",
+    "help": "Bookkeeping for the Personal Options dialog, not the format itself. Set Time Format instead."
+  },
+  {
+    "attribute": "timeformatstring",
+    "label": "Time Format",
+    "group": "Formats",
+    "editor": "pattern:time",
+    "freeform": true,
+    "options": [
+      { "value": "h:mm tt", "label": "h:mm tt (12-hour)" },
+      { "value": "hh:mm tt", "label": "hh:mm tt (12-hour)" },
+      { "value": "H:mm", "label": "H:mm (24-hour)" },
+      { "value": "HH:mm", "label": "HH:mm (24-hour)" }
+    ],
+    "help": ": stands for the time separator, tt for AM/PM."
+  },
+  {
+    "attribute": "timeseparator",
+    "label": "Time Separator",
+    "group": "Formats",
+    "freeform": true,
+    "options": [
+      { "value": ":", "label": "Colon (:)" },
+      { "value": ".", "label": "Period (.)" }
+    ]
+  },
+  {
+    "attribute": "amdesignator",
+    "label": "AM Designator",
+    "group": "Formats",
+    "help": "Used when the time format contains tt."
+  },
+  {
+    "attribute": "pmdesignator",
+    "label": "PM Designator",
+    "group": "Formats",
+    "help": "Used when the time format contains tt."
+  },
+  {
+    "attribute": "showweeknumber",
+    "label": "Show Week Numbers",
+    "group": "Formats"
+  },
+  {
+    "attribute": "decimalsymbol",
+    "label": "Decimal Symbol",
+    "group": "Formats",
+    "freeform": true,
+    "options": [
+      { "value": ".", "label": "Period (.)" },
+      { "value": ",", "label": "Comma (,)" }
+    ]
+  },
+  {
+    "attribute": "numberseparator",
+    "label": "Digit Grouping Symbol",
+    "group": "Formats",
+    "freeform": true,
+    "options": [
+      { "value": ",", "label": "Comma (,)" },
+      { "value": ".", "label": "Period (.)" },
+      { "value": " ", "label": "Space" },
+      { "value": " ", "label": "Non-breaking space" },
+      { "value": "'", "label": "Apostrophe (')" }
+    ]
+  },
+  {
+    "attribute": "numbergroupformat",
+    "label": "Digit Grouping",
+    "group": "Formats",
+    "freeform": true,
+    "options": [
+      { "value": "3", "label": "123,456,789" },
+      { "value": "3;2", "label": "12,34,56,789" }
+    ]
+  },
+  {
+    "attribute": "negativeformatcode",
+    "label": "Negative Number Format",
+    "group": "Formats",
+    "options": [
+      { "value": 0, "label": "(1.1)" },
+      { "value": 1, "label": "-1.1" },
+      { "value": 2, "label": "- 1.1" },
+      { "value": 3, "label": "1.1-" },
+      { "value": 4, "label": "1.1 -" }
+    ]
+  },
+  {
+    "attribute": "currencyformatcode",
+    "label": "Currency Format",
+    "group": "Formats",
+    "options": [
+      { "value": 0, "label": "$1.1" },
+      { "value": 1, "label": "1.1$" },
+      { "value": 2, "label": "$ 1.1" },
+      { "value": 3, "label": "1.1 $" }
+    ],
+    "help": "$ stands for the currency symbol."
+  },
+  {
+    "attribute": "currencysymbol",
+    "label": "Currency Symbol",
+    "group": "Formats"
+  },
+  {
+    "attribute": "currencydecimalprecision",
+    "label": "Currency Decimal Precision",
+    "group": "Formats",
+    "options": [
+      { "value": 0, "label": "0 (1)" },
+      { "value": 1, "label": "1 (1.2)" },
+      { "value": 2, "label": "2 (1.23)" },
+      { "value": 3, "label": "3 (1.235)" },
+      { "value": 4, "label": "4 (1.2346)" }
+    ]
+  },
+  {
+    "attribute": "negativecurrencyformatcode",
+    "label": "Negative Currency Format",
+    "group": "Formats",
+    "options": [
+      { "value": 0, "label": "($1.1)" },
+      { "value": 1, "label": "-$1.1" },
+      { "value": 2, "label": "$-1.1" },
+      { "value": 3, "label": "$1.1-" },
+      { "value": 4, "label": "(1.1$)" },
+      { "value": 5, "label": "-1.1$" },
+      { "value": 6, "label": "1.1-$" },
+      { "value": 7, "label": "1.1$-" },
+      { "value": 8, "label": "-1.1 $" },
+      { "value": 9, "label": "-$ 1.1" },
+      { "value": 10, "label": "1.1 $-" },
+      { "value": 11, "label": "$ 1.1-" },
+      { "value": 12, "label": "$ -1.1" },
+      { "value": 13, "label": "1.1- $" },
+      { "value": 14, "label": "($ 1.1)" },
+      { "value": 15, "label": "(1.1 $)" }
+    ],
+    "help": "$ stands for the currency symbol."
+  },
+  {
+    "attribute": "pricingdecimalprecision",
+    "label": "Pricing Decimal Precision",
+    "group": "Formats",
+    "options": [
+      { "value": 0, "label": "0 (1)" },
+      { "value": 1, "label": "1 (1.2)" },
+      { "value": 2, "label": "2 (1.23)" },
+      { "value": 3, "label": "3 (1.235)" },
+      { "value": 4, "label": "4 (1.2346)" }
+    ]
+  },
+  {
+    "attribute": "fullnameconventioncode",
+    "label": "Full Name Format",
+    "group": "Formats",
+    "options": [
+      { "value": 0, "label": "Last, First" },
+      { "value": 1, "label": "First Last" },
+      { "value": 2, "label": "Last, First M." },
+      { "value": 3, "label": "First M. Last" },
+      { "value": 4, "label": "Last, First Middle" },
+      { "value": 5, "label": "First Middle Last" },
+      { "value": 6, "label": "Last First" },
+      { "value": 7, "label": "LastFirst" }
+    ]
+  },
+  {
+    "attribute": "transactioncurrencyid",
+    "label": "Default Currency",
+    "group": "Formats",
+    "editor": "currency"
+  },
+  {
+    "attribute": "workdaystarttime",
+    "label": "Work Day Start Time",
+    "group": "Calendar",
+    "editor": "time"
+  },
+  {
+    "attribute": "workdaystoptime",
+    "label": "Work Day End Time",
+    "group": "Calendar",
+    "editor": "time"
+  },
+  {
+    "attribute": "defaultcalendarview",
+    "label": "Default Calendar View",
+    "group": "Calendar",
+    "options": [
+      { "value": 0, "label": "Day" },
+      { "value": 1, "label": "Week" },
+      { "value": 2, "label": "Month" }
+    ]
+  },
+  {
+    "attribute": "paginglimit",
+    "label": "Records Per Page",
+    "group": "General",
+    "options": [
+      { "value": 25, "label": "25" },
+      { "value": 50, "label": "50" },
+      { "value": 75, "label": "75" },
+      { "value": 100, "label": "100" },
+      { "value": 250, "label": "250" }
+    ]
+  },
+  {
+    "attribute": "defaultdashboardid",
+    "label": "Default Dashboard",
+    "group": "General",
+    "editor": "dashboard",
+    "help": "System dashboards only: personal dashboards belong to one user."
+  },
+  {
+    "attribute": "defaultsearchexperience",
+    "label": "Default Search Experience",
+    "group": "General"
+  },
+  {
+    "attribute": "entityformmode",
+    "label": "Form Mode",
+    "group": "General"
+  },
+  {
+    "attribute": "displaydensity",
+    "label": "Display Density",
+    "group": "General"
+  },
+  {
+    "attribute": "homepagearea",
+    "label": "Default Pane",
+    "group": "General",
+    "freeform": true,
+    "options": [
+      { "value": "<Default>", "label": "Default" }
+    ],
+    "help": "Legacy web client only: an area id from the sitemap. Apps open their own start page."
+  },
+  {
+    "attribute": "homepagesubarea",
+    "label": "Default Tab",
+    "group": "General",
+    "help": "Legacy web client only: a sub area id from the sitemap."
+  },
+  {
+    "attribute": "homepagelayout",
+    "label": "Home Page Layout",
+    "group": "General",
+    "help": "Layout XML of the legacy home page. Copy it from a user with Load current values instead of typing it."
+  },
+  {
+    "attribute": "advancedfindstartupmode",
+    "label": "Advanced Find Mode",
+    "group": "General",
+    "options": [
+      { "value": 1, "label": "Simple" },
+      { "value": 2, "label": "Detailed" }
+    ]
+  },
+  {
+    "attribute": "visualizationpanelayout",
+    "label": "Visualization Pane Layout",
+    "group": "General"
+  },
+  {
+    "attribute": "isguidedhelpenabled",
+    "label": "Guided Help",
+    "group": "General"
+  },
+  {
+    "attribute": "reportscripterrors",
+    "label": "Report Script Errors",
+    "group": "General"
+  },
+  {
+    "attribute": "datavalidationmodeforexporttoexcel",
+    "label": "Excel Export Data Validation",
+    "group": "General"
+  },
+  {
+    "attribute": "releasechannel",
+    "label": "Model App Release Channel",
+    "group": "General"
+  },
+  {
+    "attribute": "preferredsolution",
+    "label": "Preferred Solution",
+    "group": "General",
+    "editor": "solution",
+    "help": "Unmanaged solution that new components go into when the user customizes."
+  },
+  {
+    "attribute": "incomingemailfilteringmethod",
+    "label": "Incoming Email Filtering",
+    "group": "Email"
+  },
+  {
+    "attribute": "ignoreunsolicitedemail",
+    "label": "Ignore Unsolicited Email",
+    "group": "Email",
+    "help": "Do not track email that does not match the filtering method."
+  },
+  {
+    "attribute": "isemailconversationviewenabled",
+    "label": "Email Conversation View",
+    "group": "Email",
+    "help": "Show email in the timeline as conversations."
+  },
+  {
+    "attribute": "issendasallowed",
+    "label": "Allow Others to Send on My Behalf",
+    "group": "Email",
+    "help": "Allow other users to send email on this user's behalf."
+  },
+  {
+    "attribute": "autocreatecontactonpromote",
+    "label": "Auto-create Contact on Promote",
+    "group": "Email",
+    "options": [
+      { "value": 0, "label": "No" },
+      { "value": 1, "label": "Contacts" },
+      { "value": 2, "label": "Leads" }
+    ],
+    "help": "Record created for unknown senders when email is tracked."
+  },
+  {
+    "attribute": "isautodatacaptureenabled",
+    "label": "Auto Data Capture",
+    "group": "Email",
+    "help": "Show information from Exchange about contacts and accounts (requires the environment setting)."
+  },
+  {
+    "attribute": "usecrmformforappointment",
+    "label": "Use Dynamics Form for Appointment",
+    "group": "Sync",
+    "help": "Dynamics 365 for Outlook: open the Dynamics form instead of the Outlook form."
+  },
+  {
+    "attribute": "usecrmformforcontact",
+    "label": "Use Dynamics Form for Contact",
+    "group": "Sync",
+    "help": "Dynamics 365 for Outlook: open the Dynamics form instead of the Outlook form."
+  },
+  {
+    "attribute": "usecrmformforemail",
+    "label": "Use Dynamics Form for Email",
+    "group": "Sync",
+    "help": "Dynamics 365 for Outlook: open the Dynamics form instead of the Outlook form."
+  },
+  {
+    "attribute": "usecrmformfortask",
+    "label": "Use Dynamics Form for Task",
+    "group": "Sync",
+    "help": "Dynamics 365 for Outlook: open the Dynamics form instead of the Outlook form."
+  },
+  {
+    "attribute": "synccontactcompany",
+    "label": "Sync Contact Company",
+    "group": "Sync",
+    "help": "Dynamics 365 for Outlook: sync the contact's company field."
+  },
+  {
+    "attribute": "outlooksyncinterval",
+    "label": "Outlook Sync Interval",
+    "group": "Sync",
+    "editor": "duration",
+    "unit": "min",
+    "help": "Dynamics 365 for Outlook only."
+  },
+  {
+    "attribute": "offlinesyncinterval",
+    "label": "Offline Sync Interval",
+    "group": "Sync",
+    "editor": "duration",
+    "unit": "min",
+    "help": "Dynamics 365 for Outlook only."
+  },
+  {
+    "attribute": "addressbooksyncinterval",
+    "label": "Address Book Sync Interval",
+    "group": "Sync",
+    "editor": "duration",
+    "unit": "h",
+    "help": "Dynamics 365 for Outlook only."
+  },
+  {
+    "attribute": "isresourcebookingexchangesyncenabled",
+    "label": "Resource Booking Exchange Sync",
+    "group": "Sync",
+    "help": "Sync bookable resource bookings to Exchange."
+  }
+]

@@ -114,12 +114,16 @@ if (Test-Path $genManifest) {
     }
   }
 }
-$genGroup = if ($genSubAreas) { "<Group Id=`"grp_manage`"><Titles><Title LCID=`"1033`" Title=`"Settings manager`" /></Titles>$genSubAreas</Group>" } else { '' }
-$sitemapXml = "<SiteMap IntroducedVersion=`"7.0.0.0`"><Area Id=`"area_dus`" ShowGroups=`"true`"><Titles><Title LCID=`"1033`" Title=`"Default User Settings`" /></Titles>" + $genGroup +
+# With the pages deployed, the navigation lists only them (decision 42). The tables stay in the app, so their forms and
+# views still open from the pages. Without pages, the table lists are the navigation.
+$groups = if ($genSubAreas) { "<Group Id=`"grp_manage`"><Titles><Title LCID=`"1033`" Title=`"Settings manager`" /></Titles>$genSubAreas</Group>" }
+else {
   "<Group Id=`"grp_config`"><Titles><Title LCID=`"1033`" Title=`"Configuration`" /></Titles>" +
   "<SubArea Id=`"sub_profiles`" Entity=`"jhrb_settingsprofile`" /><SubArea Id=`"sub_scopes`" Entity=`"jhrb_profilescope`" /></Group>" +
   "<Group Id=`"grp_ops`"><Titles><Title LCID=`"1033`" Title=`"Operations`" /></Titles>" +
-  "<SubArea Id=`"sub_jobs`" Entity=`"jhrb_rolloutjob`" /><SubArea Id=`"sub_log`" Entity=`"jhrb_settingslog`" /><SubArea Id=`"sub_state`" Entity=`"jhrb_userstate`" /></Group></Area></SiteMap>"
+  "<SubArea Id=`"sub_jobs`" Entity=`"jhrb_rolloutjob`" /><SubArea Id=`"sub_log`" Entity=`"jhrb_settingslog`" /><SubArea Id=`"sub_state`" Entity=`"jhrb_userstate`" /></Group>"
+}
+$sitemapXml = "<SiteMap IntroducedVersion=`"7.0.0.0`"><Area Id=`"area_dus`" ShowGroups=`"true`"><Titles><Title LCID=`"1033`" Title=`"Default User Settings`" /></Titles>" + $groups + "</Area></SiteMap>"
 $sm = @(Get-Dv "sitemaps?`$select=sitemapid&`$filter=sitemapnameunique eq 'jhrb_DefaultUserSettings'")[0]
 if ($sm) { Send-Dv Patch "sitemaps($($sm.sitemapid))" @{ sitemapxml = $sitemapXml } | Out-Null; $smId = $sm.sitemapid }
 else { $smId = (Send-Dv Post 'sitemaps' @{ sitemapname = 'Default User Settings'; sitemapnameunique = 'jhrb_DefaultUserSettings'; isappaware = $true; sitemapxml = $sitemapXml }).sitemapid }

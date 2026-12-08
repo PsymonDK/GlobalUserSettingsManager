@@ -11,6 +11,27 @@ using static DefaultUserSettings.Plugins.Tests.Build;
 namespace DefaultUserSettings.Plugins.Tests
 {
     [TestClass]
+    public class RolloutOriginTests
+    {
+        [TestMethod]
+        public void Children_of_a_rollout_job_or_ApplyDefaults_are_rollout_writes()
+        {
+            Assert.IsTrue(RolloutOrigin.IsRolloutWrite(new[] { ("Update", "jhrb_rolloutjob") }));
+            Assert.IsTrue(RolloutOrigin.IsRolloutWrite(new[] { ("jhrb_ApplyDefaults", "none") }));
+            Assert.IsTrue(RolloutOrigin.IsRolloutWrite(new[] { ("Update", "usersettings"), ("Create", "jhrb_rolloutjob") }), "further up the chain");
+        }
+
+        [TestMethod]
+        public void A_direct_edit_is_not_a_rollout_write_whatever_it_is_tagged()
+        {
+            // Review finding: a user could set tag=jhrb_rollout on their own Update and skip the lock. Only parents count now,
+            // and a direct request has none.
+            Assert.IsFalse(RolloutOrigin.IsRolloutWrite(new (string, string)[0]));
+            Assert.IsFalse(RolloutOrigin.IsRolloutWrite(new[] { ("Update", "systemuser"), ("jhrb_ResolveEffectiveSettings", "none") }));
+        }
+    }
+
+    [TestClass]
     public class EnforcerTests
     {
         private static Entity Target(params (string, object)[] values)

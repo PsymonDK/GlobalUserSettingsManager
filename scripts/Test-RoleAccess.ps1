@@ -62,6 +62,7 @@ $r = Dv -As -Path "appmodules?`$select=appmoduleid&`$filter=uniquename eq 'jhrb_
 $created = New-Object System.Collections.ArrayList
 $r = Dv -As Post 'jhrb_ResolveEffectiveSettings' @{ UserId = "$me" }; Check A1 'jhrb_ResolveEffectiveSettings' $r { "inScope=$($r.InScope)" }
 $r = Dv -As Post 'jhrb_ApplyDefaults' @{ Scope = 'User'; UserId = "$me"; DryRun = $true; ApplyMode = 'Full' }; Check A2 'jhrb_ApplyDefaults (dry run, own user)' $r { "updated=$($r.Updated) unchanged=$($r.Unchanged) failed=$($r.Failed)" }
+$r = Dv -As Post 'jhrb_GetSettingCatalogs' @{}; Check A5 'jhrb_GetSettingCatalogs' $r { $c = $r.Catalogs | ConvertFrom-Json; "$(@($c.timezones).Count) time zones, $(@($c.locales).Count) locales, $(@($c.languages).Count) languages, $(@($c.currencies).Count) currencies, $(@($c.dashboards).Count) dashboards, $(@($c.solutions).Count) solutions" }
 $r = Dv -As Post 'jhrb_ReconcileSettings' @{}; Check A3 'jhrb_ReconcileSettings' $r { "job=$([bool]$r.JobId)" }
 $override = @((Dv -Path "jhrb_settingsprofiles?`$select=jhrb_settingsprofileid&`$filter=jhrb_type eq 632490002 and _jhrb_user_value eq $me").value)[0].jhrb_settingsprofileid
 if ($override) { $r = Dv -As Post 'jhrb_LoadCurrentSettings' @{ ProfileId = "$override"; UserId = "$me"; OverwriteManaged = $false }; Check A4 'jhrb_LoadCurrentSettings (own override)' $r { "loaded=$($r.Loaded) keptManaged=$($r.KeptManaged)" } }

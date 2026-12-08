@@ -80,6 +80,24 @@ export const dataSourcesInfo = {
       }
     }
   },
+  "jhrb_getsettingcatalogs": {
+    "tableId": "",
+    "version": "",
+    "primaryKey": "",
+    "dataSourceType": "Dataverse",
+    "apis": {
+      "jhrb_GetSettingCatalogs": {
+        "path": "/api/data/v9.2/jhrb_GetSettingCatalogs",
+        "method": "POST",
+        "parameters": [],
+        "responseInfo": {
+          "200": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  },
   "jhrb_loadcurrentsettings": {
     "tableId": "",
     "version": "",

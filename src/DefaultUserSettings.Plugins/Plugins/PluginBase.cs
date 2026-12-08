@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.ServiceModel;
+using DefaultUserSettings.Plugins.Enforcement;
 using Microsoft.Xrm.Sdk;
 
 namespace DefaultUserSettings.Plugins.Plugins
@@ -24,15 +26,16 @@ namespace DefaultUserSettings.Plugins.Plugins
         public Entity PreImage(string name = "PreImage") =>
             Context.PreEntityImages.Contains(name) ? Context.PreEntityImages[name] : null;
 
-        /// <summary>True when a rollout set the shared variable anywhere in the context chain.</summary>
-        public bool IsRollout()
+        /// <summary>
+        /// True when this operation runs inside a rollout (a jhrb_rolloutjob or jhrb_ApplyDefaults parent operation).
+        /// Only parent contexts count: the current request is the caller's own and proves nothing.
+        /// </summary>
+        public bool IsRollout() => RolloutOrigin.IsRolloutWrite(Ancestors());
+
+        private IEnumerable<(string, string)> Ancestors()
         {
-            for (IPluginExecutionContext c = Context; c != null; c = c.ParentContext)
-            {
-                if (c.SharedVariables.Contains(Names.SharedVariableRollout)) return true;
-                if (c.SharedVariables.TryGetValue("tag", out var tag) && Names.RolloutTag.Equals(tag as string)) return true;
-            }
-            return false;
+            for (var c = Context.ParentContext; c != null; c = c.ParentContext)
+                yield return (c.MessageName, c.PrimaryEntityName);
         }
     }
 

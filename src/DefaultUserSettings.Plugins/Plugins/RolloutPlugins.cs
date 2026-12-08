@@ -24,7 +24,6 @@ namespace DefaultUserSettings.Plugins.Plugins
             var status = (JobStatus?)job.GetAttributeValue<OptionSetValue>(Names.Job.Status)?.Value;
             if (status != JobStatus.Pending && status != JobStatus.Running) return;
 
-            local.Context.SharedVariables[Names.SharedVariableRollout] = true;
             var start = new Entity(Names.Job.Entity, id) { [Names.Job.Status] = new OptionSetValue((int)JobStatus.Running) };
             if (!job.Contains(Names.Job.StartedOn)) start[Names.Job.StartedOn] = DateTime.UtcNow;
             local.SystemService.Update(start);
@@ -103,11 +102,14 @@ namespace DefaultUserSettings.Plugins.Plugins
             var profileId = ctx.MessageName == "Delete" ? (Guid?)null : row.Id;
             var who = isUser ? $"user override '{row.Name}'" : $"profile '{row.Name}'";
 
-            if (change.Structural)
-                JobService.Create(local.SystemService, $"{ctx.MessageName} of {who}", scope, ApplyMode.Auto, reason, row.UserId, profileId);
-            else
-                JobService.Create(local.SystemService, $"Change of {string.Join(", ", change.ChangedSettings.Take(5))}{(change.ChangedSettings.Count > 5 ? ", ..." : "")} in {who}",
-                    scope, ApplyMode.Full, reason, isUser ? row.UserId : null, profileId, change.ChangedSettings);
+            foreach (var (mode, settings) in change.Jobs(before == null || after == null))
+            {
+                if (mode == ApplyMode.Auto)
+                    JobService.Create(local.SystemService, $"{ctx.MessageName} of {who}", scope, ApplyMode.Auto, reason, row.UserId, profileId);
+                else
+                    JobService.Create(local.SystemService, $"Change of {string.Join(", ", settings.Take(5))}{(settings.Count > 5 ? ", ..." : "")} in {who}",
+                        scope, ApplyMode.Full, reason, isUser ? row.UserId : null, profileId, settings);
+            }
         }
     }
 

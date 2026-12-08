@@ -140,5 +140,30 @@ namespace DefaultUserSettings.Plugins.Tests
             Assert.IsTrue(ChangeDetector.Detect(null, before).Structural, "create");
             Assert.IsTrue(ChangeDetector.Detect(before, null).Structural, "delete");
         }
+
+        [TestMethod]
+        public void Priority_and_value_change_in_one_save_queues_auto_and_full()
+        {
+            // Review finding: priority 10 -> 11 plus a Default value 50 -> 100 left users at 50 when only Auto ran.
+            var before = Group("G", 10).With("paginglimit", SettingMode.Default, 50);
+            var after = Group("G", 11).With("paginglimit", SettingMode.Default, 100); after.Id = before.Id;
+            var jobs = ChangeDetector.Detect(before, after).Jobs(createOrDelete: false);
+            Assert.AreEqual(2, jobs.Count);
+            Assert.AreEqual(ApplyMode.Auto, jobs[0].Mode);
+            Assert.AreEqual(ApplyMode.Full, jobs[1].Mode);
+            CollectionAssert.AreEqual(new[] { "paginglimit" }, jobs[1].Settings.ToArray());
+        }
+
+        [TestMethod]
+        public void Jobs_for_value_only_structural_only_create_and_delete()
+        {
+            var g = Group("G", 10).With("paginglimit", SettingMode.Default, 50);
+            var valueOnly = Group("G", 10).With("paginglimit", SettingMode.Default, 75); valueOnly.Id = g.Id;
+            var priorityOnly = Group("G", 20).With("paginglimit", SettingMode.Default, 50); priorityOnly.Id = g.Id;
+            CollectionAssert.AreEqual(new[] { ApplyMode.Full }, ChangeDetector.Detect(g, valueOnly).Jobs(false).Select(j => j.Mode).ToArray());
+            CollectionAssert.AreEqual(new[] { ApplyMode.Auto }, ChangeDetector.Detect(g, priorityOnly).Jobs(false).Select(j => j.Mode).ToArray());
+            CollectionAssert.AreEqual(new[] { ApplyMode.Auto }, ChangeDetector.Detect(null, g).Jobs(true).Select(j => j.Mode).ToArray(), "create");
+            CollectionAssert.AreEqual(new[] { ApplyMode.Auto }, ChangeDetector.Detect(g, null).Jobs(true).Select(j => j.Mode).ToArray(), "delete");
+        }
     }
 }

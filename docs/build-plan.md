@@ -87,7 +87,7 @@ Check official dataverse requirements before locking any versions.
 ### 5.1 Enforce locks: `usersettings` Update, **PreOperation, synchronous**
 
 - For each registry setting present in `Target`: if enabled and not user-editable, **replace** the Target value with the effective value (Silent) or throw (Block).
-- Skip if the calling user is the system/application user running rollout (mark rollout writes via `SharedVariables["mus_rollout"]=true`) or if `Depth > 1`.
+- Skip if the calling user is the system/application user running rollout (built: a write whose parent context is a rollout job or `jhrb_ApplyDefaults`, decision 43) or if `Depth > 1`.
 - Write a log row for each revert.
 - **SPIKE A:** Confirm a step can be registered on `usersettings` Update (message is listed as an event in docs) and that the personal options dialog and the Settings > Personal Options path both trigger it. Also test other paths that change user settings (for example timezone auto-set at first sign-in).
 
@@ -111,7 +111,7 @@ Check official dataverse requirements before locking any versions.
 - Process in pages of N users (default 200) with `ExecuteMultipleRequest`. Respect plugin timeouts (2 minutes). Persist the cursor in `mus_rolloutjob`. When a chunk ends before finishing, the plugin creates a continuation job row (async plugin on `mus_rolloutjob` Create picks it up). Finish when the cursor reaches the end.
 - Only update attributes whose current value differs from the effective value, to avoid pointless writes and audit noise.
 - Skip disabled users and non-interactive/application users (`accessmode` filter). Confirm filter with the owner.
-- Set `SharedVariables["mus_rollout"]` so 5.1 does not log these as reverts.
+- Run the writes inside the rollout job or `jhrb_ApplyDefaults` operation, so 5.1 recognises them from the parent context (decision 43).
 - Return counts: updated, unchanged, failed.
 
 ### 5.5 Optional: per-user override rows (Phase 4)
@@ -266,5 +266,5 @@ The `mus_` prefix in this plan was a placeholder. The solution uses the owner's 
 - Admin edits of another user's settings are captured into that user's override row (decision 20).
 - Pilot team and kill switch on the Global row (decision 8).
 - UI: a generated model-driven app. PCF is still optional (plan section 7).
-- UI decision gate (section 7): a **code app** (`src/CodeApp`), standalone; the generated model-driven app remains (decision 33). Inside the model-driven app the same screens are **generative pages** (`src/GenPages`, "Settings manager" in the sitemap), because a code app can only be embedded in an iframe that its CSP blocks (decisions 37, 38).
+- UI decision gate (section 7): a **code app** (`src/CodeApp`), standalone; the generated model-driven app remains (decision 33). Inside the model-driven app the same screens are **generative pages** (`src/GenPages`, "Settings manager" in the sitemap, the only navigation group once they are deployed, decision 42), because a code app can only be embedded in an iframe that its CSP blocks (decisions 37, 38).
 - **Load current values** (section 12, per-user editing) = Custom API `jhrb_LoadCurrentSettings` plus a form command. It fills only Inherit settings and never changes modes (decision 32).

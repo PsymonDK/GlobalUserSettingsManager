@@ -14,6 +14,19 @@ namespace DefaultUserSettings.Plugins.Rollout
         /// <summary>Active flag, priority, type, user, pilot team changed, or the row was created/deleted: re-evaluate everyone (Auto).</summary>
         public bool Structural { get; set; }
         public bool Any => Structural || ChangedSettings.Count > 0;
+
+        /// <summary>
+        /// The rollout jobs for this change. A structural change gets an Auto job, but Auto applies Default values only to
+        /// users whose layers changed, so value or mode changes made in the same save also get a Full job for those settings
+        /// (decision 44). On Create and Delete the Auto job covers everything.
+        /// </summary>
+        public IList<(ApplyMode Mode, IList<string> Settings)> Jobs(bool createOrDelete)
+        {
+            var jobs = new List<(ApplyMode, IList<string>)>();
+            if (Structural) jobs.Add((ApplyMode.Auto, null));
+            if (ChangedSettings.Count > 0 && !(Structural && createOrDelete)) jobs.Add((ApplyMode.Full, ChangedSettings));
+            return jobs;
+        }
     }
 
     public static class ChangeDetector

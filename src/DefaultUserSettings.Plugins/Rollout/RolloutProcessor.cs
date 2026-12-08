@@ -64,7 +64,7 @@ namespace DefaultUserSettings.Plugins.Rollout
 
     /// <summary>
     /// Processes users in pages until the time budget runs out (plugins have 2 minutes).
-    /// Writes only differing attributes, tagged so the lock plugin recognises rollout writes.
+    /// Writes only differing attributes. Checks the budget before each user, so a slow batch stops early and keeps its cursor.
     /// </summary>
     public sealed class RolloutProcessor
     {
@@ -95,6 +95,7 @@ namespace DefaultUserSettings.Plugins.Rollout
             }
             var pilot = spec.DryRun && spec.IgnorePilot ? null : global.PilotTeamId;
             var log = new SettingsLogWriter(_svc);
+            var outOfTime = false;
 
             while (clock.Elapsed < budget)
             {
@@ -112,6 +113,10 @@ namespace DefaultUserSettings.Plugins.Rollout
 
                 foreach (var user in users)
                 {
+                    // Between users, not only between batches: a batch of slow writes must not run past the platform's 2 minutes.
+                    // The cursor still points at the last processed user, so the next chunk starts with this one.
+                    // At least one user per chunk, so a job always moves on.
+                    if (!single.HasValue && result.Processed > 0 && clock.Elapsed >= budget) { outOfTime = true; break; }
                     result.Processed++;
                     result.Cursor = user.Id;
                     try
@@ -131,9 +136,8 @@ namespace DefaultUserSettings.Plugins.Rollout
 
                         if (plan.Changes.Count > 0)
                         {
-                            var request = new UpdateRequest { Target = plan.ToUpdate() };
-                            request.Parameters["tag"] = Names.RolloutTag;
-                            _svc.Execute(request);
+                            // A child of this job's or jhrb_ApplyDefaults' operation: that is how the lock plugin knows it (RolloutOrigin).
+                            _svc.Execute(new UpdateRequest { Target = plan.ToUpdate() });
                             foreach (var c in plan.Changes)
                                 log.Write(user.Id, c.Effective.Definition, spec.LogSource, c.OldValue, null, c.Effective.Value, c.Effective.Source.Id);
                         }
@@ -148,6 +152,7 @@ namespace DefaultUserSettings.Plugins.Rollout
                     }
                 }
 
+                if (outOfTime) break;
                 if (single.HasValue || users.Count < spec.BatchSize) { result.Finished = true; break; }
             }
             return result;

@@ -11,9 +11,11 @@ import {
 import { applyDefaults, loadCurrentValues, loadLog, type LogEntry } from '../data/operations';
 import { searchTeams, searchBusinessUnits, type Named } from '../data/directory';
 import { display, errorText, formatDate, isGuid } from '../data/dv';
-import { SETTINGS, GROUPS, Mode, MODE_NAMES, ProfileType, PROFILE_TYPE_NAMES, LOG_SOURCE_NAMES, byAttribute, formatValue, type SettingDefinition } from '../settings';
+import { SETTINGS, GROUPS, Mode, MODE_NAMES, ProfileType, PROFILE_TYPE_NAMES, LOG_SOURCE_NAMES, byAttribute, type SettingDefinition } from '../settings';
+import { formatValue, logChangeText } from '../values';
+import { useCatalogs } from '../data/catalogs';
 import { Card, Loading, NoticeBar, Empty, type Notice } from '../components/common';
-import { ModeSwitch, ValueEditor } from '../components/SettingControls';
+import { ModeSwitch, ValueEditor, FormatPreview } from '../components/SettingControls';
 import { EntityPicker } from '../components/EntityPicker';
 import { ConfirmDialog } from '../components/RolloutDialog';
 import { navigate } from '../router';
@@ -33,6 +35,7 @@ export function ProfileEditorPage({ id }: { id: string }) {
   const [notice, setNotice] = useState<Notice>();
   const [saving, setSaving] = useState(false);
   const [confirm, setConfirm] = useState<'load' | 'delete' | undefined>();
+  const catalogs = useCatalogs();
 
   const load = useCallback(async () => {
     try {
@@ -107,7 +110,14 @@ export function ProfileEditorPage({ id }: { id: string }) {
     if (isGlobal || !global) return ['Their own value', 'Not managed'];
     const gm = readMode(global.row, d);
     if (gm === Mode.Inherit) return ['Their own value', 'Not managed by Global'];
-    return [formatValue(d, readValue(global.row, d)) || '(empty)', `Global · ${MODE_NAMES[gm]}`];
+    return [formatValue(d, readValue(global.row, d), catalogs) || '(empty)', `Global · ${MODE_NAMES[gm]}`];
+  };
+  /** For the format preview: this profile's value, else Global's (when this is not Global), else undefined. */
+  const resulting = (attribute: string): unknown => {
+    const d = byAttribute.get(attribute);
+    if (!d) return undefined;
+    if (mode(d) !== Mode.Inherit) return value(d);
+    return !isGlobal && global && readMode(global.row, d) !== Mode.Inherit ? readValue(global.row, d) : undefined;
   };
   const pilot = PILOT in edits ? (edits[PILOT] as Named | undefined) : profile.pilotTeamId ? { id: profile.pilotTeamId, name: profile.pilotTeamName ?? '' } : undefined;
 
@@ -171,6 +181,7 @@ export function ProfileEditorPage({ id }: { id: string }) {
               <SearchBox size="small" placeholder="Find a setting" value={search} onChange={(_, d) => setSearch(d.value)} style={{ width: 200 }} />
               <Switch label="Managed only" checked={managedOnly} onChange={(_, d) => setManagedOnly(d.checked)} />
             </div>
+            {!search && group === 'Formats' && <FormatPreview get={resulting} />}
             <div className="scroll-x">
               <div role="table" aria-label={`${group} settings`} className="setting-table">
                 <div role="row" className="setting-row head">
@@ -188,7 +199,7 @@ export function ProfileEditorPage({ id }: { id: string }) {
                       <div role="cell">
                         {m === Mode.Inherit
                           ? <div className="not-managed">Not managed here</div>
-                          : <ValueEditor def={d} value={value(d)} displayName={d.kind === 'Lookup' ? display(row, d.valueColumn) : undefined}
+                          : <ValueEditor def={d} value={value(d)} catalogs={catalogs} displayName={d.kind === 'Lookup' ? display(row, d.valueColumn) : undefined}
                               onChange={(v) => set(d.valueColumn, v, readValue(row, d))} />}
                       </div>
                       <div role="cell"><ModeSwitch label={d.label} mode={m} onChange={(nm) => set(d.modeColumn, nm, readMode(row, d))} /></div>
@@ -319,6 +330,7 @@ function ScopesTab({ profileId, scopes, onChanged, onError }: { profileId: strin
 
 function HistoryTab({ profileId }: { profileId: string }) {
   const [rows, setRows] = useState<LogEntry[]>();
+  const catalogs = useCatalogs();
   useEffect(() => { loadLog({ profileId, top: 100 }).then(setRows).catch(() => setRows([])); }, [profileId]);
   if (!rows) return <Loading />;
   return (
@@ -335,7 +347,7 @@ function HistoryTab({ profileId }: { profileId: string }) {
                   <td className="primary">{r.userId ? <Link href={`#/users/${r.userId}`}>{r.userName}</Link> : ''}</td>
                   <td>{LOG_SOURCE_NAMES[r.source ?? 0] ?? ''}</td>
                   <td>{byAttribute.get(r.setting ?? '')?.label ?? r.setting}</td>
-                  <td>{r.source === 632490002 ? `${r.attempted ?? ''} reverted to ${r.applied ?? ''}` : `${r.oldValue ?? '(empty)'} → ${r.applied ?? ''}`}</td>
+                  <td>{logChangeText(byAttribute.get(r.setting ?? ''), r.source === 632490002, r, catalogs)}</td>
                 </tr>
               ))}
             </tbody>

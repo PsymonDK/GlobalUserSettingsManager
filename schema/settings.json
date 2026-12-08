@@ -7,7 +7,8 @@
         "modeColumn":  "jhrb_timezonecode_mode",
         "kind":  "Integer",
         "min":  null,
-        "max":  null
+        "max":  null,
+        "editor":  "timezone"
     },
     {
         "attribute":  "localeid",
@@ -17,7 +18,9 @@
         "modeColumn":  "jhrb_localeid_mode",
         "kind":  "Integer",
         "min":  0,
-        "max":  2147483647
+        "max":  2147483647,
+        "editor":  "locale",
+        "help":  "Formats dates, times, numbers and currency. Set the format settings in Formats to match."
     },
     {
         "attribute":  "uilanguageid",
@@ -27,7 +30,9 @@
         "modeColumn":  "jhrb_uilanguageid_mode",
         "kind":  "Integer",
         "min":  0,
-        "max":  2147483647
+        "max":  2147483647,
+        "editor":  "language",
+        "help":  "Only languages enabled in the environment can be chosen."
     },
     {
         "attribute":  "helplanguageid",
@@ -37,7 +42,9 @@
         "modeColumn":  "jhrb_helplanguageid_mode",
         "kind":  "Integer",
         "min":  0,
-        "max":  2147483647
+        "max":  2147483647,
+        "editor":  "language",
+        "help":  "Only languages enabled in the environment can be chosen."
     },
     {
         "attribute":  "defaultcountrycode",
@@ -46,7 +53,8 @@
         "valueColumn":  "jhrb_defaultcountrycode",
         "modeColumn":  "jhrb_defaultcountrycode_mode",
         "kind":  "String",
-        "maxLength":  30
+        "maxLength":  30,
+        "help":  "Calling code put in front of phone numbers without one, for example +45."
     },
     {
         "attribute":  "isdefaultcountrycodecheckenabled",
@@ -54,7 +62,8 @@
         "group":  "Regional",
         "valueColumn":  "jhrb_isdefaultcountrycodecheckenabled",
         "modeColumn":  "jhrb_isdefaultcountrycodecheckenabled_mode",
-        "kind":  "Boolean"
+        "kind":  "Boolean",
+        "help":  "Add the default country code to phone numbers that have none."
     },
     {
         "attribute":  "calendartype",
@@ -64,7 +73,15 @@
         "modeColumn":  "jhrb_calendartype_mode",
         "kind":  "Integer",
         "min":  -2147483648,
-        "max":  2147483647
+        "max":  2147483647,
+        "options":  [
+                        {
+                            "value":  0,
+                            "label":  "Gregorian"
+                        }
+                    ],
+        "freeform":  true,
+        "help":  "Only 0 (Gregorian) has been checked; other calendars use other codes."
     },
     {
         "attribute":  "dateformatcode",
@@ -74,7 +91,8 @@
         "modeColumn":  "jhrb_dateformatcode_mode",
         "kind":  "Integer",
         "min":  -2147483648,
-        "max":  2147483647
+        "max":  2147483647,
+        "help":  "Bookkeeping for the Personal Options dialog, not the format itself. Set Date Format instead, or set both from a user with Load current values."
     },
     {
         "attribute":  "dateformatstring",
@@ -83,7 +101,36 @@
         "valueColumn":  "jhrb_dateformatstring",
         "modeColumn":  "jhrb_dateformatstring_mode",
         "kind":  "String",
-        "maxLength":  255
+        "maxLength":  255,
+        "editor":  "pattern:date",
+        "options":  [
+                        {
+                            "value":  "M/d/yyyy",
+                            "label":  "M/d/yyyy"
+                        },
+                        {
+                            "value":  "MM/dd/yyyy",
+                            "label":  "MM/dd/yyyy"
+                        },
+                        {
+                            "value":  "d/M/yyyy",
+                            "label":  "d/M/yyyy"
+                        },
+                        {
+                            "value":  "dd/MM/yyyy",
+                            "label":  "dd/MM/yyyy"
+                        },
+                        {
+                            "value":  "yyyy/MM/dd",
+                            "label":  "yyyy/MM/dd"
+                        },
+                        {
+                            "value":  "d/M/yy",
+                            "label":  "d/M/yy"
+                        }
+                    ],
+        "freeform":  true,
+        "help":  "/ stands for the date separator."
     },
     {
         "attribute":  "longdateformatcode",
@@ -93,7 +140,8 @@
         "modeColumn":  "jhrb_longdateformatcode_mode",
         "kind":  "Integer",
         "min":  -2147483648,
-        "max":  2147483647
+        "max":  2147483647,
+        "help":  "Bookkeeping for the Personal Options dialog. Leave on Inherit, or set it from a user with Load current values."
     },
     {
         "attribute":  "dateseparator",
@@ -102,7 +150,22 @@
         "valueColumn":  "jhrb_dateseparator",
         "modeColumn":  "jhrb_dateseparator_mode",
         "kind":  "String",
-        "maxLength":  5
+        "maxLength":  5,
+        "options":  [
+                        {
+                            "value":  "/",
+                            "label":  "Slash (/)"
+                        },
+                        {
+                            "value":  "-",
+                            "label":  "Hyphen (-)"
+                        },
+                        {
+                            "value":  ".",
+                            "label":  "Period (.)"
+                        }
+                    ],
+        "freeform":  true
     },
     {
         "attribute":  "timeformatcode",
@@ -112,7 +175,8 @@
         "modeColumn":  "jhrb_timeformatcode_mode",
         "kind":  "Integer",
         "min":  -2147483648,
-        "max":  2147483647
+        "max":  2147483647,
+        "help":  "Bookkeeping for the Personal Options dialog, not the format itself. Set Time Format instead."
     },
     {
         "attribute":  "timeformatstring",
@@ -121,7 +185,28 @@
         "valueColumn":  "jhrb_timeformatstring",
         "modeColumn":  "jhrb_timeformatstring_mode",
         "kind":  "String",
-        "maxLength":  255
+        "maxLength":  255,
+        "editor":  "pattern:time",
+        "options":  [
+                        {
+                            "value":  "h:mm tt",
+                            "label":  "h:mm tt (12-hour)"
+                        },
+                        {
+                            "value":  "hh:mm tt",
+                            "label":  "hh:mm tt (12-hour)"
+                        },
+                        {
+                            "value":  "H:mm",
+                            "label":  "H:mm (24-hour)"
+                        },
+                        {
+                            "value":  "HH:mm",
+                            "label":  "HH:mm (24-hour)"
+                        }
+                    ],
+        "freeform":  true,
+        "help":  ": stands for the time separator, tt for AM/PM."
     },
     {
         "attribute":  "timeseparator",
@@ -130,7 +215,18 @@
         "valueColumn":  "jhrb_timeseparator",
         "modeColumn":  "jhrb_timeseparator_mode",
         "kind":  "String",
-        "maxLength":  5
+        "maxLength":  5,
+        "options":  [
+                        {
+                            "value":  ":",
+                            "label":  "Colon (:)"
+                        },
+                        {
+                            "value":  ".",
+                            "label":  "Period (.)"
+                        }
+                    ],
+        "freeform":  true
     },
     {
         "attribute":  "amdesignator",
@@ -139,7 +235,8 @@
         "valueColumn":  "jhrb_amdesignator",
         "modeColumn":  "jhrb_amdesignator_mode",
         "kind":  "String",
-        "maxLength":  25
+        "maxLength":  25,
+        "help":  "Used when the time format contains tt."
     },
     {
         "attribute":  "pmdesignator",
@@ -148,7 +245,8 @@
         "valueColumn":  "jhrb_pmdesignator",
         "modeColumn":  "jhrb_pmdesignator_mode",
         "kind":  "String",
-        "maxLength":  25
+        "maxLength":  25,
+        "help":  "Used when the time format contains tt."
     },
     {
         "attribute":  "showweeknumber",
@@ -165,7 +263,18 @@
         "valueColumn":  "jhrb_decimalsymbol",
         "modeColumn":  "jhrb_decimalsymbol_mode",
         "kind":  "String",
-        "maxLength":  5
+        "maxLength":  5,
+        "options":  [
+                        {
+                            "value":  ".",
+                            "label":  "Period (.)"
+                        },
+                        {
+                            "value":  ",",
+                            "label":  "Comma (,)"
+                        }
+                    ],
+        "freeform":  true
     },
     {
         "attribute":  "numberseparator",
@@ -174,7 +283,30 @@
         "valueColumn":  "jhrb_numberseparator",
         "modeColumn":  "jhrb_numberseparator_mode",
         "kind":  "String",
-        "maxLength":  5
+        "maxLength":  5,
+        "options":  [
+                        {
+                            "value":  ",",
+                            "label":  "Comma (,)"
+                        },
+                        {
+                            "value":  ".",
+                            "label":  "Period (.)"
+                        },
+                        {
+                            "value":  " ",
+                            "label":  "Space"
+                        },
+                        {
+                            "value":  " ",
+                            "label":  "Non-breaking space"
+                        },
+                        {
+                            "value":  "\u0027",
+                            "label":  "Apostrophe (\u0027)"
+                        }
+                    ],
+        "freeform":  true
     },
     {
         "attribute":  "numbergroupformat",
@@ -183,7 +315,18 @@
         "valueColumn":  "jhrb_numbergroupformat",
         "modeColumn":  "jhrb_numbergroupformat_mode",
         "kind":  "String",
-        "maxLength":  25
+        "maxLength":  25,
+        "options":  [
+                        {
+                            "value":  "3",
+                            "label":  "123,456,789"
+                        },
+                        {
+                            "value":  "3;2",
+                            "label":  "12,34,56,789"
+                        }
+                    ],
+        "freeform":  true
     },
     {
         "attribute":  "negativeformatcode",
@@ -193,7 +336,29 @@
         "modeColumn":  "jhrb_negativeformatcode_mode",
         "kind":  "Integer",
         "min":  -2147483648,
-        "max":  2147483647
+        "max":  2147483647,
+        "options":  [
+                        {
+                            "value":  0,
+                            "label":  "(1.1)"
+                        },
+                        {
+                            "value":  1,
+                            "label":  "-1.1"
+                        },
+                        {
+                            "value":  2,
+                            "label":  "- 1.1"
+                        },
+                        {
+                            "value":  3,
+                            "label":  "1.1-"
+                        },
+                        {
+                            "value":  4,
+                            "label":  "1.1 -"
+                        }
+                    ]
     },
     {
         "attribute":  "currencyformatcode",
@@ -203,7 +368,26 @@
         "modeColumn":  "jhrb_currencyformatcode_mode",
         "kind":  "Integer",
         "min":  -2147483648,
-        "max":  2147483647
+        "max":  2147483647,
+        "options":  [
+                        {
+                            "value":  0,
+                            "label":  "$1.1"
+                        },
+                        {
+                            "value":  1,
+                            "label":  "1.1$"
+                        },
+                        {
+                            "value":  2,
+                            "label":  "$ 1.1"
+                        },
+                        {
+                            "value":  3,
+                            "label":  "1.1 $"
+                        }
+                    ],
+        "help":  "$ stands for the currency symbol."
     },
     {
         "attribute":  "currencysymbol",
@@ -222,7 +406,29 @@
         "modeColumn":  "jhrb_currencydecimalprecision_mode",
         "kind":  "Integer",
         "min":  -2147483648,
-        "max":  2147483647
+        "max":  2147483647,
+        "options":  [
+                        {
+                            "value":  0,
+                            "label":  "0 (1)"
+                        },
+                        {
+                            "value":  1,
+                            "label":  "1 (1.2)"
+                        },
+                        {
+                            "value":  2,
+                            "label":  "2 (1.23)"
+                        },
+                        {
+                            "value":  3,
+                            "label":  "3 (1.235)"
+                        },
+                        {
+                            "value":  4,
+                            "label":  "4 (1.2346)"
+                        }
+                    ]
     },
     {
         "attribute":  "negativecurrencyformatcode",
@@ -232,7 +438,74 @@
         "modeColumn":  "jhrb_negativecurrencyformatcode_mode",
         "kind":  "Integer",
         "min":  0,
-        "max":  15
+        "max":  15,
+        "options":  [
+                        {
+                            "value":  0,
+                            "label":  "($1.1)"
+                        },
+                        {
+                            "value":  1,
+                            "label":  "-$1.1"
+                        },
+                        {
+                            "value":  2,
+                            "label":  "$-1.1"
+                        },
+                        {
+                            "value":  3,
+                            "label":  "$1.1-"
+                        },
+                        {
+                            "value":  4,
+                            "label":  "(1.1$)"
+                        },
+                        {
+                            "value":  5,
+                            "label":  "-1.1$"
+                        },
+                        {
+                            "value":  6,
+                            "label":  "1.1-$"
+                        },
+                        {
+                            "value":  7,
+                            "label":  "1.1$-"
+                        },
+                        {
+                            "value":  8,
+                            "label":  "-1.1 $"
+                        },
+                        {
+                            "value":  9,
+                            "label":  "-$ 1.1"
+                        },
+                        {
+                            "value":  10,
+                            "label":  "1.1 $-"
+                        },
+                        {
+                            "value":  11,
+                            "label":  "$ 1.1-"
+                        },
+                        {
+                            "value":  12,
+                            "label":  "$ -1.1"
+                        },
+                        {
+                            "value":  13,
+                            "label":  "1.1- $"
+                        },
+                        {
+                            "value":  14,
+                            "label":  "($ 1.1)"
+                        },
+                        {
+                            "value":  15,
+                            "label":  "(1.1 $)"
+                        }
+                    ],
+        "help":  "$ stands for the currency symbol."
     },
     {
         "attribute":  "pricingdecimalprecision",
@@ -242,7 +515,29 @@
         "modeColumn":  "jhrb_pricingdecimalprecision_mode",
         "kind":  "Integer",
         "min":  -2147483648,
-        "max":  2147483647
+        "max":  2147483647,
+        "options":  [
+                        {
+                            "value":  0,
+                            "label":  "0 (1)"
+                        },
+                        {
+                            "value":  1,
+                            "label":  "1 (1.2)"
+                        },
+                        {
+                            "value":  2,
+                            "label":  "2 (1.23)"
+                        },
+                        {
+                            "value":  3,
+                            "label":  "3 (1.235)"
+                        },
+                        {
+                            "value":  4,
+                            "label":  "4 (1.2346)"
+                        }
+                    ]
     },
     {
         "attribute":  "fullnameconventioncode",
@@ -252,7 +547,41 @@
         "modeColumn":  "jhrb_fullnameconventioncode_mode",
         "kind":  "Integer",
         "min":  -2147483648,
-        "max":  2147483647
+        "max":  2147483647,
+        "options":  [
+                        {
+                            "value":  0,
+                            "label":  "Last, First"
+                        },
+                        {
+                            "value":  1,
+                            "label":  "First Last"
+                        },
+                        {
+                            "value":  2,
+                            "label":  "Last, First M."
+                        },
+                        {
+                            "value":  3,
+                            "label":  "First M. Last"
+                        },
+                        {
+                            "value":  4,
+                            "label":  "Last, First Middle"
+                        },
+                        {
+                            "value":  5,
+                            "label":  "First Middle Last"
+                        },
+                        {
+                            "value":  6,
+                            "label":  "Last First"
+                        },
+                        {
+                            "value":  7,
+                            "label":  "LastFirst"
+                        }
+                    ]
     },
     {
         "attribute":  "transactioncurrencyid",
@@ -261,7 +590,8 @@
         "valueColumn":  "jhrb_transactioncurrencyid",
         "modeColumn":  "jhrb_transactioncurrencyid_mode",
         "kind":  "Lookup",
-        "target":  "transactioncurrency"
+        "target":  "transactioncurrency",
+        "editor":  "currency"
     },
     {
         "attribute":  "workdaystarttime",
@@ -270,7 +600,8 @@
         "valueColumn":  "jhrb_workdaystarttime",
         "modeColumn":  "jhrb_workdaystarttime_mode",
         "kind":  "String",
-        "maxLength":  5
+        "maxLength":  5,
+        "editor":  "time"
     },
     {
         "attribute":  "workdaystoptime",
@@ -279,7 +610,8 @@
         "valueColumn":  "jhrb_workdaystoptime",
         "modeColumn":  "jhrb_workdaystoptime_mode",
         "kind":  "String",
-        "maxLength":  5
+        "maxLength":  5,
+        "editor":  "time"
     },
     {
         "attribute":  "defaultcalendarview",
@@ -289,7 +621,21 @@
         "modeColumn":  "jhrb_defaultcalendarview_mode",
         "kind":  "Integer",
         "min":  -2147483648,
-        "max":  2147483647
+        "max":  2147483647,
+        "options":  [
+                        {
+                            "value":  0,
+                            "label":  "Day"
+                        },
+                        {
+                            "value":  1,
+                            "label":  "Week"
+                        },
+                        {
+                            "value":  2,
+                            "label":  "Month"
+                        }
+                    ]
     },
     {
         "attribute":  "paginglimit",
@@ -299,7 +645,29 @@
         "modeColumn":  "jhrb_paginglimit_mode",
         "kind":  "Integer",
         "min":  0,
-        "max":  2147483647
+        "max":  2147483647,
+        "options":  [
+                        {
+                            "value":  25,
+                            "label":  "25"
+                        },
+                        {
+                            "value":  50,
+                            "label":  "50"
+                        },
+                        {
+                            "value":  75,
+                            "label":  "75"
+                        },
+                        {
+                            "value":  100,
+                            "label":  "100"
+                        },
+                        {
+                            "value":  250,
+                            "label":  "250"
+                        }
+                    ]
     },
     {
         "attribute":  "defaultdashboardid",
@@ -308,7 +676,9 @@
         "valueColumn":  "jhrb_defaultdashboardid",
         "modeColumn":  "jhrb_defaultdashboardid_mode",
         "kind":  "GuidText",
-        "maxLength":  36
+        "maxLength":  36,
+        "editor":  "dashboard",
+        "help":  "System dashboards only: personal dashboards belong to one user."
     },
     {
         "attribute":  "defaultsearchexperience",
@@ -391,7 +761,15 @@
         "valueColumn":  "jhrb_homepagearea",
         "modeColumn":  "jhrb_homepagearea_mode",
         "kind":  "String",
-        "maxLength":  200
+        "maxLength":  200,
+        "options":  [
+                        {
+                            "value":  "\u003cDefault\u003e",
+                            "label":  "Default"
+                        }
+                    ],
+        "freeform":  true,
+        "help":  "Legacy web client only: an area id from the sitemap. Apps open their own start page."
     },
     {
         "attribute":  "homepagesubarea",
@@ -400,7 +778,8 @@
         "valueColumn":  "jhrb_homepagesubarea",
         "modeColumn":  "jhrb_homepagesubarea_mode",
         "kind":  "String",
-        "maxLength":  200
+        "maxLength":  200,
+        "help":  "Legacy web client only: a sub area id from the sitemap."
     },
     {
         "attribute":  "homepagelayout",
@@ -409,7 +788,8 @@
         "valueColumn":  "jhrb_homepagelayout",
         "modeColumn":  "jhrb_homepagelayout_mode",
         "kind":  "String",
-        "maxLength":  2000
+        "maxLength":  2000,
+        "help":  "Layout XML of the legacy home page. Copy it from a user with Load current values instead of typing it."
     },
     {
         "attribute":  "advancedfindstartupmode",
@@ -419,7 +799,17 @@
         "modeColumn":  "jhrb_advancedfindstartupmode_mode",
         "kind":  "Integer",
         "min":  null,
-        "max":  null
+        "max":  null,
+        "options":  [
+                        {
+                            "value":  1,
+                            "label":  "Simple"
+                        },
+                        {
+                            "value":  2,
+                            "label":  "Detailed"
+                        }
+                    ]
     },
     {
         "attribute":  "visualizationpanelayout",
@@ -521,7 +911,9 @@
         "modeColumn":  "jhrb_preferredsolution_mode",
         "kind":  "LookupText",
         "target":  "solution",
-        "maxLength":  36
+        "maxLength":  36,
+        "editor":  "solution",
+        "help":  "Unmanaged solution that new components go into when the user customizes."
     },
     {
         "attribute":  "incomingemailfilteringmethod",
@@ -559,7 +951,8 @@
         "group":  "Email",
         "valueColumn":  "jhrb_ignoreunsolicitedemail",
         "modeColumn":  "jhrb_ignoreunsolicitedemail_mode",
-        "kind":  "Boolean"
+        "kind":  "Boolean",
+        "help":  "Do not track email that does not match the filtering method."
     },
     {
         "attribute":  "isemailconversationviewenabled",
@@ -567,7 +960,8 @@
         "group":  "Email",
         "valueColumn":  "jhrb_isemailconversationviewenabled",
         "modeColumn":  "jhrb_isemailconversationviewenabled_mode",
-        "kind":  "Boolean"
+        "kind":  "Boolean",
+        "help":  "Show email in the timeline as conversations."
     },
     {
         "attribute":  "issendasallowed",
@@ -575,7 +969,8 @@
         "group":  "Email",
         "valueColumn":  "jhrb_issendasallowed",
         "modeColumn":  "jhrb_issendasallowed_mode",
-        "kind":  "Boolean"
+        "kind":  "Boolean",
+        "help":  "Allow other users to send email on this user\u0027s behalf."
     },
     {
         "attribute":  "autocreatecontactonpromote",
@@ -585,7 +980,22 @@
         "modeColumn":  "jhrb_autocreatecontactonpromote_mode",
         "kind":  "Integer",
         "min":  null,
-        "max":  null
+        "max":  null,
+        "options":  [
+                        {
+                            "value":  0,
+                            "label":  "No"
+                        },
+                        {
+                            "value":  1,
+                            "label":  "Contacts"
+                        },
+                        {
+                            "value":  2,
+                            "label":  "Leads"
+                        }
+                    ],
+        "help":  "Record created for unknown senders when email is tracked."
     },
     {
         "attribute":  "isautodatacaptureenabled",
@@ -593,7 +1003,8 @@
         "group":  "Email",
         "valueColumn":  "jhrb_isautodatacaptureenabled",
         "modeColumn":  "jhrb_isautodatacaptureenabled_mode",
-        "kind":  "Boolean"
+        "kind":  "Boolean",
+        "help":  "Show information from Exchange about contacts and accounts (requires the environment setting)."
     },
     {
         "attribute":  "usecrmformforappointment",
@@ -601,7 +1012,8 @@
         "group":  "Sync",
         "valueColumn":  "jhrb_usecrmformforappointment",
         "modeColumn":  "jhrb_usecrmformforappointment_mode",
-        "kind":  "Boolean"
+        "kind":  "Boolean",
+        "help":  "Dynamics 365 for Outlook: open the Dynamics form instead of the Outlook form."
     },
     {
         "attribute":  "usecrmformforcontact",
@@ -609,7 +1021,8 @@
         "group":  "Sync",
         "valueColumn":  "jhrb_usecrmformforcontact",
         "modeColumn":  "jhrb_usecrmformforcontact_mode",
-        "kind":  "Boolean"
+        "kind":  "Boolean",
+        "help":  "Dynamics 365 for Outlook: open the Dynamics form instead of the Outlook form."
     },
     {
         "attribute":  "usecrmformforemail",
@@ -617,7 +1030,8 @@
         "group":  "Sync",
         "valueColumn":  "jhrb_usecrmformforemail",
         "modeColumn":  "jhrb_usecrmformforemail_mode",
-        "kind":  "Boolean"
+        "kind":  "Boolean",
+        "help":  "Dynamics 365 for Outlook: open the Dynamics form instead of the Outlook form."
     },
     {
         "attribute":  "usecrmformfortask",
@@ -625,7 +1039,8 @@
         "group":  "Sync",
         "valueColumn":  "jhrb_usecrmformfortask",
         "modeColumn":  "jhrb_usecrmformfortask_mode",
-        "kind":  "Boolean"
+        "kind":  "Boolean",
+        "help":  "Dynamics 365 for Outlook: open the Dynamics form instead of the Outlook form."
     },
     {
         "attribute":  "synccontactcompany",
@@ -633,7 +1048,8 @@
         "group":  "Sync",
         "valueColumn":  "jhrb_synccontactcompany",
         "modeColumn":  "jhrb_synccontactcompany_mode",
-        "kind":  "Boolean"
+        "kind":  "Boolean",
+        "help":  "Dynamics 365 for Outlook: sync the contact\u0027s company field."
     },
     {
         "attribute":  "outlooksyncinterval",
@@ -643,7 +1059,10 @@
         "modeColumn":  "jhrb_outlooksyncinterval_mode",
         "kind":  "Integer",
         "min":  -2147483648,
-        "max":  2147483647
+        "max":  2147483647,
+        "editor":  "duration",
+        "unit":  "min",
+        "help":  "Dynamics 365 for Outlook only."
     },
     {
         "attribute":  "offlinesyncinterval",
@@ -653,7 +1072,10 @@
         "modeColumn":  "jhrb_offlinesyncinterval_mode",
         "kind":  "Integer",
         "min":  -2147483648,
-        "max":  2147483647
+        "max":  2147483647,
+        "editor":  "duration",
+        "unit":  "min",
+        "help":  "Dynamics 365 for Outlook only."
     },
     {
         "attribute":  "addressbooksyncinterval",
@@ -663,7 +1085,10 @@
         "modeColumn":  "jhrb_addressbooksyncinterval_mode",
         "kind":  "Integer",
         "min":  -2147483648,
-        "max":  2147483647
+        "max":  2147483647,
+        "editor":  "duration",
+        "unit":  "h",
+        "help":  "Dynamics 365 for Outlook only."
     },
     {
         "attribute":  "isresourcebookingexchangesyncenabled",
@@ -671,6 +1096,7 @@
         "group":  "Sync",
         "valueColumn":  "jhrb_isresourcebookingexchangesyncenabled",
         "modeColumn":  "jhrb_isresourcebookingexchangesyncenabled_mode",
-        "kind":  "Boolean"
+        "kind":  "Boolean",
+        "help":  "Sync bookable resource bookings to Exchange."
     }
 ]

@@ -5,7 +5,9 @@ import { ArrowClockwiseRegular } from '@fluentui/react-icons';
 import { openPage, type PageProps } from '../shared/env';
 import { loadLog, type LogEntry } from '../shared/operations';
 import { errorText, formatDate } from '../shared/dv';
-import { LOG_SOURCE_NAMES, settingLabel } from '../shared/settings';
+import { LOG_SOURCE_NAMES, settingLabel, settingByAttribute } from '../shared/settings';
+import { formatInvariant } from '../shared/values';
+import { useCatalogs } from '../shared/catalogs';
 import { PageRoot, Card, Loading, NoticeBar, Empty, useMount, shared, forget, type Notice } from '../shared/ui';
 
 const SOURCES = [{ value: 0, label: 'All sources' }].concat(Object.keys(LOG_SOURCE_NAMES).map((v) => ({ value: Number(v), label: LOG_SOURCE_NAMES[Number(v)] })));
@@ -14,6 +16,7 @@ function LogPage() {
   const mount = useMount();
   const [rows, setRows] = React.useState<LogEntry[]>();
   const [source, setSource] = React.useState(0);
+  const catalogs = useCatalogs();
   const [notice, setNotice] = React.useState<Notice>();
   const fail = (e: unknown) => setNotice({ intent: 'error', text: errorText(e) });
 
@@ -54,9 +57,9 @@ function LogPage() {
                     <td className="primary">{r.userId ? <Link onClick={() => { openPage('users', { userId: r.userId ?? '' }).catch(fail); }}>{r.userName ?? 'User'}</Link> : ''}</td>
                     <td>{LOG_SOURCE_NAMES[r.source ?? 0] ?? ''}</td>
                     <td>{settingLabel(r.setting)}</td>
-                    <td>{r.oldValue}</td>
-                    <td>{r.attempted}</td>
-                    <td>{r.applied}</td>
+                    <td>{formatInvariant(settingByAttribute(r.setting), r.oldValue, catalogs)}</td>
+                    <td>{formatInvariant(settingByAttribute(r.setting), r.attempted, catalogs)}</td>
+                    <td>{formatInvariant(settingByAttribute(r.setting), r.applied, catalogs)}</td>
                     <td>{r.profileId ? <Link onClick={() => { openPage('profiles', { profileId: r.profileId ?? '' }).catch(fail); }}>{r.profileName ?? 'Profile'}</Link> : ''}</td>
                   </tr>
                 ))}

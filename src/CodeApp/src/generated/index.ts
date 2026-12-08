@@ -7,6 +7,7 @@
 export * as BusinessunitsModel from './models/BusinessunitsModel';
 export * as CommonModels from './models/CommonModels';
 export * as Jhrb_ApplyDefaultsModel from './models/Jhrb_ApplyDefaultsModel';
+export * as Jhrb_GetSettingCatalogsModel from './models/Jhrb_GetSettingCatalogsModel';
 export * as Jhrb_LoadCurrentSettingsModel from './models/Jhrb_LoadCurrentSettingsModel';
 export * as Jhrb_ReconcileSettingsModel from './models/Jhrb_ReconcileSettingsModel';
 export * as Jhrb_ResolveEffectiveSettingsModel from './models/Jhrb_ResolveEffectiveSettingsModel';
@@ -21,6 +22,7 @@ export * as UsersettingscollectionModel from './models/UsersettingscollectionMod
 // Services
 export * from './services/BusinessunitsService';
 export * from './services/Jhrb_ApplyDefaultsService';
+export * from './services/Jhrb_GetSettingCatalogsService';
 export * from './services/Jhrb_LoadCurrentSettingsService';
 export * from './services/Jhrb_ReconcileSettingsService';
 export * from './services/Jhrb_ResolveEffectiveSettingsService';

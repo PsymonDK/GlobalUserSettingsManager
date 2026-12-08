@@ -6,8 +6,9 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
+    "test": "node test/values.test.mjs",
     "build": "node build.mjs",
-    "check": "npm run typecheck && npm run build && tsc -p tsconfig.dist.json"
+    "check": "npm run typecheck && npm test && npm run build && tsc -p tsconfig.dist.json"
   },
   "devDependencies": {
     "@fluentui/react-components": "~9.54.0",

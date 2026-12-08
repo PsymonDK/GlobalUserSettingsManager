@@ -32,7 +32,6 @@ namespace DefaultUserSettings.Plugins.Plugins
             var batch = p.Contains("BatchSize") && p["BatchSize"] is int bs && bs > 0 ? bs : 200;
             var chunk = p.Contains("ChunkSeconds") && p["ChunkSeconds"] is int cs && cs > 0 ? cs : (int?)null;
 
-            local.Context.SharedVariables[Names.SharedVariableRollout] = true;
             if (scope == JobScope.User)
             {
                 var r = new RolloutProcessor(local.SystemService, local.Trace).Run(new JobSpec
@@ -118,6 +117,16 @@ namespace DefaultUserSettings.Plugins.Plugins
             local.Context.OutputParameters["Loaded"] = r.Loaded.Count;
             local.Context.OutputParameters["KeptManaged"] = r.KeptManaged.Count;
         }
+    }
+
+    /// <summary>
+    /// Custom API jhrb_GetSettingCatalogs. No input. Out: Catalogs (JSON, see <see cref="SettingCatalogs.ToJson"/>): the value lists
+    /// the admin UIs show for time zone, locale, languages, currency, dashboard and preferred solution. Reads only.
+    /// </summary>
+    public sealed class GetSettingCatalogsApi : PluginBase
+    {
+        protected override void Execute(LocalContext local) =>
+            local.Context.OutputParameters["Catalogs"] = new CatalogRepository(local.SystemService).Load().ToJson();
     }
 
     /// <summary>

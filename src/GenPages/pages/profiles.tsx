@@ -18,10 +18,12 @@ import { applyDefaults, loadCurrentValues, loadJobs, loadLog, reconcile, type Jo
 import { countLicensedUsers, countTeamMembers, searchTeams, searchBusinessUnits, type Named } from '../shared/directory';
 import { display, errorText, formatDate, isGuid, plural } from '../shared/dv';
 import {
-  SETTINGS, GROUPS, Mode, MODE_NAMES, ProfileType, PROFILE_TYPE_NAMES, LOG_SOURCE_NAMES, LogSource, formatValue, settingLabel, type SettingDefinition,
+  SETTINGS, GROUPS, Mode, MODE_NAMES, ProfileType, PROFILE_TYPE_NAMES, LOG_SOURCE_NAMES, LogSource, settingLabel, settingByAttribute, type SettingDefinition,
 } from '../shared/settings';
+import { formatValue, logChangeText } from '../shared/values';
+import { useCatalogs } from '../shared/catalogs';
 import {
-  PageRoot, Card, Loading, NoticeBar, JobStatusLabel, Empty, ModeSwitch, ValueEditor, EntityPicker, RolloutDialog, ConfirmDialog, useMount, shared, forget, type Notice,
+  PageRoot, Card, Loading, NoticeBar, JobStatusLabel, Empty, ModeSwitch, ValueEditor, FormatPreview, EntityPicker, RolloutDialog, ConfirmDialog, useMount, shared, forget, type Notice,
 } from '../shared/ui';
 
 // ---- Overview --------------------------------------------------------------------------------------------------
@@ -276,6 +278,7 @@ function ProfileEditor({ id, onBack }: { id: string; onBack: () => void }) {
   const [notice, setNotice] = React.useState<Notice>();
   const [saving, setSaving] = React.useState(false);
   const [confirm, setConfirm] = React.useState<'load' | 'delete' | undefined>();
+  const catalogs = useCatalogs();
 
   const load = React.useCallback(async (fresh?: boolean) => {
     if (fresh) forget(`editor:${id}`);
@@ -362,7 +365,14 @@ function ProfileEditor({ id, onBack }: { id: string; onBack: () => void }) {
     if (isGlobal || !global) return ['Their own value', 'Not managed'];
     const gm = readMode(global.row, d);
     if (gm === Mode.Inherit) return ['Their own value', 'Not managed by Global'];
-    return [formatValue(d, readValue(global.row, d)) || '(empty)', `Global · ${MODE_NAMES[gm]}`];
+    return [formatValue(d, readValue(global.row, d), catalogs) || '(empty)', `Global · ${MODE_NAMES[gm]}`];
+  };
+  /** For the format preview: this profile's value, else Global's (when this is not Global), else undefined. */
+  const resulting = (attribute: string): unknown => {
+    const d = settingByAttribute(attribute);
+    if (!d) return undefined;
+    if (mode(d) !== Mode.Inherit) return value(d);
+    return !isGlobal && global && readMode(global.row, d) !== Mode.Inherit ? readValue(global.row, d) : undefined;
   };
   const pilot = PILOT_KEY in edits ? (edits[PILOT_KEY] as Named | undefined) : profile.pilotTeamId ? { id: profile.pilotTeamId, name: profile.pilotTeamName ?? '' } : undefined;
   const active = Boolean('jhrb_isactive' in edits ? edits.jhrb_isactive : profile.active);
@@ -425,6 +435,7 @@ function ProfileEditor({ id, onBack }: { id: string; onBack: () => void }) {
               <SearchBox size="small" placeholder="Find a setting" value={search} onChange={(_, d) => setSearch(d.value)} style={{ width: 200 }} />
               <Switch label="Managed only" checked={managedOnly} onChange={(_, d) => setManagedOnly(d.checked)} />
             </div>
+            {!search && group === 'Formats' && <FormatPreview get={resulting} />}
             <div className="scroll-x">
               <div role="table" aria-label={`${group} settings`} className="setting-table">
                 <div role="row" className="setting-row head">
@@ -442,7 +453,7 @@ function ProfileEditor({ id, onBack }: { id: string; onBack: () => void }) {
                       <div role="cell">
                         {m === Mode.Inherit
                           ? <div className="not-managed">Not managed here</div>
-                          : <ValueEditor def={d} value={value(d)} displayName={d.kind === 'Lookup' ? display(row, d.valueColumn) : undefined}
+                          : <ValueEditor def={d} value={value(d)} catalogs={catalogs} displayName={d.kind === 'Lookup' ? display(row, d.valueColumn) : undefined}
                               onChange={(v) => set(d.valueColumn, v, readValue(row, d))} />}
                       </div>
                       <div role="cell"><ModeSwitch label={d.label} mode={m} onChange={(nm) => set(d.modeColumn, nm, readMode(row, d))} /></div>
@@ -576,6 +587,7 @@ function ScopesTab({ profileId, scopes, onChanged, onError }: { profileId: strin
 
 function HistoryTab({ profileId }: { profileId: string }) {
   const [rows, setRows] = React.useState<LogEntry[]>();
+  const catalogs = useCatalogs();
   React.useEffect(() => { loadLog({ profileId, top: 100 }).then(setRows).catch(() => setRows([])); }, [profileId]);
   if (!rows) return <Loading />;
   return (
@@ -592,7 +604,7 @@ function HistoryTab({ profileId }: { profileId: string }) {
                   <td className="primary">{r.userId ? <Link onClick={() => openPage('users', { userId: r.userId ?? '' })}>{r.userName}</Link> : ''}</td>
                   <td>{LOG_SOURCE_NAMES[r.source ?? 0] ?? ''}</td>
                   <td>{settingLabel(r.setting)}</td>
-                  <td>{r.source === LogSource.Reverted ? `${r.attempted ?? ''} reverted to ${r.applied ?? ''}` : `${r.oldValue ?? '(empty)'} → ${r.applied ?? ''}`}</td>
+                  <td>{logChangeText(settingByAttribute(r.setting), r.source === LogSource.Reverted, r, catalogs)}</td>
                 </tr>
               ))}
             </tbody>
